@@ -5,6 +5,7 @@ import ReactDOM from 'react-dom/client';
 
 import App from '@/app';
 import { reloadOnce } from '@/lib/chunk-reload';
+import '@/lib/i18n';
 
 // Vite fires this when a code-split chunk fails to load — almost always a redeploy
 // that rotated the hashed filenames this document still references. Reload once to

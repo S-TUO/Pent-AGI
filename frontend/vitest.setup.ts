@@ -3,6 +3,8 @@ import '@testing-library/jest-dom/vitest';
 import { cleanup, configure } from '@testing-library/react';
 import { afterEach } from 'vitest';
 
+import '@/lib/i18n';
+
 // Product markup carries `data-slot`, the shadcn anatomy attribute, and never `data-testid`.
 // Pointing the query at it means a stub that reaches for `data-testid` stops being found.
 //
