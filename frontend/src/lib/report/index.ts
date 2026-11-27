@@ -1,1 +1,9 @@
-export { downloadTextFile, generateFileName, generatePDFFromMarkdown, generateReport } from './report';
+export {
+    downloadBlob,
+    downloadTextFile,
+    generateFileName,
+    generatePDFFromMarkdown,
+    generateReport,
+    generateWordReport,
+    isFindingsNotFound,
+} from './report';

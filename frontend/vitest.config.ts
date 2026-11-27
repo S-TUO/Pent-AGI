@@ -19,9 +19,17 @@ const TEST_TIMEOUT = 30_000;
 const HOOK_TIMEOUT = 60_000;
 
 export default defineConfig({
+    // The Word report tests compare src/lib/report/aptitude with its Python twin in ../report-generator
+    // and load the .docx template as an inline asset.
+    assetsInclude: ['**/*.docx'],
     resolve: {
         alias: {
             '@': path.resolve(__dirname, './src'),
+        },
+    },
+    server: {
+        fs: {
+            allow: [path.resolve(__dirname, '..')],
         },
     },
     test: {

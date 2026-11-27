@@ -155,9 +155,11 @@ export const generateFileName = (flow: FlowFragmentFragment): string => {
     return `report_flow_${flowId}_${flowTitle}_${format(new Date(), 'yyyyMMddHHmmss')}`;
 };
 
-export const downloadTextFile = (content: string, fileName: string, mimeType = 'text/plain'): void => {
+export const downloadTextFile = (content: string, fileName: string, mimeType = 'text/plain'): void =>
+    downloadBlob(new Blob([content], { type: mimeType }), fileName);
+
+export const downloadBlob = (blob: Blob, fileName: string): void => {
     try {
-        const blob = new Blob([content], { type: mimeType });
         const url = URL.createObjectURL(blob);
 
         const link = document.createElement('a');
@@ -184,3 +186,17 @@ export const generatePDFFromMarkdown = async (content: string, fileName: string)
 
     return generatePDFFromMarkdownNew(content, fileName);
 };
+
+// Lazy-load the client Word report too: fflate and the template come only with the first export.
+export const generateWordReport = async (
+    flow: FlowFragmentFragment,
+    tasks: TaskFragmentFragment[],
+): Promise<{ blob: Blob; dropped: number }> => {
+    const { generateAptitudeReport } = await import('./aptitude');
+
+    return generateAptitudeReport(flow, tasks);
+};
+
+// The class lives in the lazy chunk, so callers recognise the error by name.
+export const isFindingsNotFound = (error: unknown): boolean =>
+    error instanceof Error && error.name === 'FindingsNotFoundError';

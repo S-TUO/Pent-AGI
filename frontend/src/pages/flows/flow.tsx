@@ -7,6 +7,7 @@ import {
     Download,
     Ellipsis,
     ExternalLink,
+    FileText,
     GitFork,
     GripVertical,
     NotepadText,
@@ -16,6 +17,7 @@ import {
     Trash,
 } from 'lucide-react';
 import { startTransition, useCallback, useEffect, useOptimistic, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 
@@ -52,7 +54,14 @@ import { FLOW_TAB_VALUES, useFlowSideTab, useFlowTabDetection } from '@/hooks/us
 import { useIsOwnFlow } from '@/hooks/use-is-own-flow';
 import { copyToClipboard } from '@/lib/clipboard';
 import { Log } from '@/lib/log';
-import { downloadTextFile, generateFileName, generateReport } from '@/lib/report';
+import {
+    downloadBlob,
+    downloadTextFile,
+    generateFileName,
+    generateReport,
+    generateWordReport,
+    isFindingsNotFound,
+} from '@/lib/report';
 import { routes } from '@/lib/routes';
 import { cn } from '@/lib/utils';
 import { formatName } from '@/lib/utils/format';
@@ -470,6 +479,7 @@ function Flow() {
 }
 
 function FlowReportDropdown() {
+    const { t } = useTranslation();
     const { flowData, flowId } = useFlow();
     const flow = flowData?.flow;
     const tasks = flowData?.tasks ?? [];
@@ -485,10 +495,34 @@ function FlowReportDropdown() {
         const success = await copyToClipboard(reportContent);
 
         if (success) {
-            toast.success('Report copied to clipboard');
+            toast.success(t('report.copied'));
         } else {
             Log.error('Failed to copy report to clipboard');
-            toast.error('Failed to copy report to clipboard');
+            toast.error(t('report.copyFailed'));
+        }
+    };
+
+    const handleDownloadWord = async () => {
+        if (isReportDisabled || !flow) {
+            return;
+        }
+
+        try {
+            const { blob, dropped } = await generateWordReport(flow, tasks);
+            downloadBlob(blob, `${generateFileName(flow)}.docx`);
+
+            if (dropped) {
+                toast.warning(t('report.findingsDropped', { count: dropped }));
+            }
+        } catch (error) {
+            if (isFindingsNotFound(error)) {
+                toast.error(t('report.findingsMissing'));
+
+                return;
+            }
+
+            Log.error('Failed to generate the Word report:', error);
+            toast.error(t('report.wordFailed'));
         }
     };
 
@@ -535,7 +569,7 @@ function FlowReportDropdown() {
                     disabled={isReportDisabled}
                     endIcon={<ChevronDown className="opacity-50" />}
                     icon={<NotepadText />}
-                    label="Report"
+                    label={t('report.title')}
                     variant="ghost"
                 />
             </DropdownMenuTrigger>
@@ -546,7 +580,7 @@ function FlowReportDropdown() {
                     onClick={handleOpenWebView}
                 >
                     <ExternalLink />
-                    Open web view
+                    {t('report.openWebView')}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                     className="flex items-center gap-2"
@@ -554,7 +588,7 @@ function FlowReportDropdown() {
                     onClick={handleCopyToClipboard}
                 >
                     <Copy />
-                    Copy to clipboard
+                    {t('report.copyToClipboard')}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                     className="flex items-center gap-2"
@@ -562,7 +596,7 @@ function FlowReportDropdown() {
                     onClick={handleDownloadMD}
                 >
                     <Download />
-                    Download MD
+                    {t('report.downloadMd')}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                     className="flex items-center gap-2"
@@ -570,7 +604,15 @@ function FlowReportDropdown() {
                     onClick={handleDownloadPDF}
                 >
                     <Download />
-                    Download PDF
+                    {t('report.downloadPdf')}
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                    className="flex items-center gap-2"
+                    disabled={isReportDisabled}
+                    onClick={handleDownloadWord}
+                >
+                    <FileText />
+                    {t('report.downloadWord')}
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>

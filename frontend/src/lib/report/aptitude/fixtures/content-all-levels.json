@@ -1,0 +1,56 @@
+{
+    "meta": {
+        "client": "Client Test",
+        "reference": "TST-001",
+        "perimetre_titre": "Périmètre de test",
+        "periode": "02–04/03/2026",
+        "date_rapport": "05/03/2026",
+        "version": "0.1",
+        "statut": "BROUILLON"
+    },
+    "resume": {
+        "niveau_global": "CRITIQUE",
+        "conclusion": "Conclusion de test.",
+        "figures": { "critiques": 1, "elevees": 1, "moyennes": 1, "faibles": 1, "info": 0 },
+        "constats": ["Constat A", "Constat B"],
+        "decisions": [
+            ["CRITIQUE", "Corriger V-01", "Sous 7 jours"],
+            ["ÉLEVÉE", "Corriger V-02", "Sous 45 jours"]
+        ]
+    },
+    "cadre": { "objectifs": ["Objectif unique"] },
+    "environnement": {},
+    "vulnerabilites": [
+        {
+            "id": "V-03",
+            "titre": "Moyenne",
+            "score": "5,5",
+            "niveau": "MOYENNE",
+            "actif": "app",
+            "preuves": [],
+            "statut": "En cours"
+        },
+        {
+            "id": "V-01",
+            "titre": "Critique",
+            "score": "9.8",
+            "niveau": "CRITIQUE",
+            "actif": "app",
+            "cwe": "CWE-89",
+            "vecteur": "CVSS:4.0/AV:N",
+            "statut": "Ouverte",
+            "description": "Description 1",
+            "preuves": ["Preuve 1", "Preuve 2"],
+            "impact": "Impact 1",
+            "recommandation": "Recommandation 1"
+        },
+        { "id": "V-02", "titre": "Élevée", "score": 7.5, "niveau": "Élevée", "actif": "api", "statut": "Corrigée" },
+        { "id": "V-04", "titre": "Faible", "score": "2.0", "niveau": "FAIBLE", "actif": "srv" },
+        { "id": "V-05", "titre": "Sans niveau", "score": "n/a", "niveau": "", "actif": "srv" }
+    ],
+    "risques": { "scenario": "Scénario de test." },
+    "remediation_p1": ["Action P1"],
+    "remediation_p2": ["Action P2 a", "Action P2 b"],
+    "remediation_p3": ["Action P3"],
+    "conclusion": "Bilan de test."
+}

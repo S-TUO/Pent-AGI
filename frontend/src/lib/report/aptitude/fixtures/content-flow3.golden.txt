@@ -1,0 +1,1584 @@
+== word/document.xml
+P|||
+P|CONFIDENTIEL  ·  DIFFUSION RESTREINTE||FF8431
+P|CONFIDENTIEL  ·  DIFFUSION RESTREINTE||FF8431
+P|AUDIT DE SÉCURITÉ OFFENSIVE||FF8431
+P|AUDIT DE SÉCURITÉ OFFENSIVE||FF8431
+P|Rapport de testd’intrusion||
+P|Rapport de testd’intrusion||
+P|Application web, API et infrastructure exposee||6B7280
+P|Application web, API et infrastructure exposee||6B7280
+P|Préparé pour||6B7280
+P|Aptitude Services||
+P|Préparé pour||6B7280
+P|Aptitude Services||
+P|Référence mission||9AA0AA
+P|APT-PT-2026-001||FFFFFF
+P|Référence mission||9AA0AA
+P|APT-PT-2026-001||FFFFFF
+P|Période de test||9AA0AA
+P|18/11/2026||FFFFFF
+P|Période de test||9AA0AA
+P|18/11/2026||FFFFFF
+P|Date du rapport||9AA0AA
+P|18/11/2026||FFFFFF
+P|Date du rapport||9AA0AA
+P|18/11/2026||FFFFFF
+P|Version||9AA0AA
+P|[1.0 — Finale]||FFFFFF
+P|Version||9AA0AA
+P|[1.0 — Finale]||FFFFFF
+P|Type de test||9AA0AA
+P|Externe||FFFFFF
+P|Type de test||9AA0AA
+P|Externe||FFFFFF
+P|Classification||9AA0AA
+P|Confidentiel||FFFFFF
+P|||
+P|Classification||9AA0AA
+P|Confidentiel||FFFFFF
+P|||
+P|Aptitude Services  ·  [Adresse postale, Abidjan, Côte d’Ivoire]  ·  [Téléphone]  ·  [contact@domaine]  ·  [www.site-web]||9AA0AA
+P|Aptitude Services  ·  [Adresse postale, Abidjan, Côte d’Ivoire]  ·  [Téléphone]  ·  [contact@domaine]  ·  [www.site-web]||9AA0AA
+P|||
+P|||
+P|00   INFORMATIONS DU DOCUMENT||
+P|Contrôle du document||
+P|Identification du rapport, historique des versions et liste des destinataires autorisés.||3A3F48
+T|9184
+R
+C|FFF3EA
+P|AVIS DE CONFIDENTIALITÉ||C2571A
+P|Ce document contient des informations sensibles sur la sécurité du système d’information de Aptitude Services. Il est réservé aux destinataires listés ci-dessous. Toute reproduction ou diffusion, même partielle, est interdite sans l’accord écrit de Aptitude Services et d’Aptitude Services.||3A3F48
+/T
+P|Identification||
+T|2835,6349
+R
+C|
+P|Titre||6B7280
+C|
+P|Rapport de test d’intrusion — Application web, API et infrastructure exposee||
+R
+C|
+P|Client||6B7280
+C|
+P|Aptitude Services||
+R
+C|
+P|Référence mission||6B7280
+C|
+P|APT-PT-2026-001||
+R
+C|
+P|Version||6B7280
+C|
+P|1.0||
+R
+C|
+P|Statut||6B7280
+C|
+P| FINAL|14161B|FFFFFF
+R
+C|
+P|Classification||6B7280
+C|
+P|Confidentiel — Diffusion restreinte||
+R
+C|
+P|Date de diffusion||6B7280
+C|
+P|18/11/2026||
+/T
+P|Historique des versions||
+T|1457,1818,2109,3801
+R
+C|
+P|VERSION||6B7280
+C|
+P|DATE||6B7280
+C|
+P|AUTEUR||6B7280
+C|
+P|DESCRIPTION DES MODIFICATIONS||6B7280
+R
+C|
+P|0.1||
+C|
+P|[JJ/MM/AAAA]||
+C|
+P|[Prénom Nom]||
+C|
+P|Rédaction initiale||
+R
+C|
+P|0.9||
+C|
+P|[JJ/MM/AAAA]||
+C|
+P|[Prénom Nom]||
+C|
+P|Revue qualité interne||
+R
+C|
+P|1.0||
+C|
+P|[JJ/MM/AAAA]||
+C|
+P|[Prénom Nom]||
+C|
+P|Version finale remise au client||
+/T
+P|Liste de diffusion||
+T|2381,2268,2608,1928
+R
+C|
+P|NOM||6B7280
+C|
+P|FONCTION||6B7280
+C|
+P|ORGANISATION||6B7280
+C|
+P|FORMAT||6B7280
+R
+C|
+P|[Prénom Nom]||
+C|
+P|[RSSI]||
+C|
+P|Aptitude Services||
+C|
+P|PDF chiffré||
+R
+C|
+P|[Prénom Nom]||
+C|
+P|[DSI]||
+C|
+P|Aptitude Services||
+C|
+P|PDF chiffré||
+R
+C|
+P|[Prénom Nom]||
+C|
+P|Chef de mission||
+C|
+P|Aptitude Services||
+C|
+P|Archive interne||
+/T
+P|Contacts||
+T|4422,340,4422
+R
+C|F5F6F8
+P|APTITUDE SERVICES||6B7280
+P|[Prénom Nom]||
+P|Chef de mission||3A3F48
+P|Email   [prenom.nom@domaine]||9AA0AA
+P|Tél.   [+225 00 00 00 00 00]||9AA0AA
+C|
+P|||
+C|F5F6F8
+P|CLIENT||6B7280
+P|[Prénom Nom]||
+P|[Interlocuteur principal — RSSI]||3A3F48
+P|Email   [prenom.nom@client]||9AA0AA
+P|Tél.   [+225 00 00 00 00 00]||9AA0AA
+/T
+P|||
+P|||
+P|Sommaire||
+P|||
+P|01     Résumé exécutif1||FF8431
+P|02     Contexte, objectifs et périmètre1||FF8431
+P|03     Approche méthodologique1||FF8431
+P|04     Environnement technique testé1||FF8431
+P|05     Synthèse des résultats1||FF8431
+P|06     Analyse détaillée des vulnérabilités1||FF8431
+P|07     Évaluation des risques et impacts métier1||FF8431
+P|08     Recommandations de remédiation1||FF8431
+P|09     Plan d’action correctif1||FF8431
+P|10     Conclusion et recommandations stratégiques1||FF8431
+P|Annexes1||
+P|||
+P|||
+P|01   SYNTHÈSE POUR LA DIRECTION      LECTURE DIRECTION ||
+P|Résumé exécutif||
+P|Les résultats de la mission en une page : niveau de risque, chiffres clés et décisions attendues.||3A3F48
+P|NIVEAU DE RISQUE GLOBAL ||6B7280
+T|2296,2296,2296,2296
+R
+C|F5F6F8
+P|FAIBLE||9AA0AA
+C|E39B12
+P|MODÉRÉ||FFFFFF
+C|F5F6F8
+P|ÉLEVÉ||9AA0AA
+C|F5F6F8
+P|CRITIQUE||9AA0AA
+/T
+P|||
+T|9184
+R
+C|FFF3EA
+P|CONCLUSION PRINCIPALE||C2571A
+P|Aucune vulnerabilite critique ni exploitable a distance n'a ete identifiee sur le perimetre externe d'aptitudes.net. La surface d'attaque est limitee et bien segmentee entre trois sous-domaines actifs (www, portal, share). Les ecarts releves relevent du durcissement : en-tetes de securite manquants sur www, suites TLS sans forward secrecy sur portal et share, serveur nginx obsolete et page de statut exposee sur share.||3A3F48
+/T
+P|Chiffres clés||
+T|1759,154,1680,155,1824,155,1672,155,1631
+R
+C|F5F6F8
+P|0||
+P|CRITIQUES||6B7280
+C|
+P|||
+C|F5F6F8
+P|0||
+P|ÉLEVÉES||6B7280
+C|
+P|||
+C|F5F6F8
+P|5||
+P|MOYENNES||6B7280
+C|
+P|||
+C|F5F6F8
+P|1||
+P|FAIBLES||6B7280
+C|
+P|||
+C|F5F6F8
+P|0||
+P|INFO.||6B7280
+/T
+P|6 constats au total sur 3 perimetres actifs testes (www, portal, share).||9AA0AA
+P|Principaux constats||
+P|Absence de six en-tetes de securite HTTP sur www.aptitudes.net - expose au clickjacking et au sniffing de type MIME.||
+P|Suites de chiffrement TLS sans forward secrecy acceptees sur portal et share - affaiblit la confidentialite des echanges a long terme.||
+P|Serveur nginx obsolete (1.29.0) et page /server-status exposee publiquement sur share.aptitudes.net.||
+P|Points forts observés||
+P|Uniquement TLS 1.2 et 1.3 actifs ; protocoles anciens (SSLv2, SSLv3, TLS 1.0 et 1.1) desactives sur toutes les cibles.||3A3F48
+P|En-tetes de securite complets et HSTS avec preload presents sur portal et share.||3A3F48
+P|Aucune injection SQL, XSS reflechi, redirection ouverte ni mauvaise configuration CORS detectee.||3A3F48
+P|Décisions attendues de la direction||
+T|1701,5443,2041
+R
+C|
+P|PRIORITÉ||6B7280
+C|
+P|ACTION||6B7280
+C|
+P|ÉCHÉANCE||6B7280
+R
+C|
+P| MOYENNE |E39B12|FFFFFF
+C|
+P|Deployer les six en-tetes de securite manquants sur www.aptitudes.net||
+C|
+P|Sous 30 jours||
+R
+C|
+P| MOYENNE |E39B12|FFFFFF
+C|
+P|Durcir la configuration TLS (retirer les suites sans forward secrecy) sur portal et share||
+C|
+P|Sous 30 jours||
+R
+C|
+P| MOYENNE |E39B12|FFFFFF
+C|
+P|Mettre a jour nginx et restreindre l'acces a /server-status sur share||
+C|
+P|Sous 30 jours||
+/T
+P|02   CADRE DE LA MISSION      LECTURE DIRECTION ||
+P|Contexte, objectifs et périmètre||
+P|Pourquoi la mission a été menée, ce qui a été testé et dans quelles conditions.||3A3F48
+P|Contexte||
+P|Aptitude Services a realise un test d'intrusion externe non destructif sur le domaine aptitudes.net le 18 novembre 2026, afin d'evaluer la surface d'attaque exposee sur Internet et le niveau de durcissement des services publics.||3A3F48
+P|Objectifs||
+P|Cartographier la surface d'attaque exposee (sous-domaines, services, technologies).||3A3F48
+P|Identifier les vulnerabilites exploitables depuis Internet sans authentification.||3A3F48
+P|Evaluer la configuration TLS et les bonnes pratiques de durcissement web.||3A3F48
+P|Périmètre inclus||
+T|1936,1792,2810,2646
+R
+C|
+P|CIBLE||6B7280
+C|
+P|TYPE||6B7280
+C|
+P|ADRESSE / URL||6B7280
+C|
+P|ENVIRONNEMENT||6B7280
+R
+C|
+P|www.aptitudes.net||
+C|
+P|Application web||
+C|
+P|135.125.76.250||
+C|
+P|https://www.aptitudes.net||
+R
+C|
+P|portal.aptitudes.net||
+C|
+P|Application (Odoo 19)||
+C|
+P|135.125.76.74||
+C|
+P|https://portal.aptitudes.net||
+R
+C|
+P|share.aptitudes.net||
+C|
+P|Application (Nextcloud)||
+C|
+P|135.125.76.63||
+C|
+P|https://share.aptitudes.net||
+R
+C|
+P|mail.aptitudes.net||
+C|
+P|Messagerie||
+C|
+P|-||
+C|
+P|Aucun service web sur 443||
+/T
+P|Hors périmètre||
+P|Tests de deni de service et tests de charge.||3A3F48
+P|Ingenierie sociale et hameconnage.||3A3F48
+P|Exploitation intrusive et actions destructrices.||3A3F48
+P|Conditions de réalisation||
+T|2835,6349
+R
+C|
+P|Approche||6B7280
+C|
+P|Boite grise - non destructif, lecture seule||
+R
+C|
+P|Point de départ||6B7280
+C|
+P|[Internet / poste utilisateur standard / accès VPN]||
+R
+C|
+P|Comptes fournis||6B7280
+C|
+P|[Aucun / compte utilisateur standard / compte applicatif]||
+R
+C|
+P|Plages horaires||6B7280
+C|
+P|[08h00 – 18h00 GMT, jours ouvrés]||
+R
+C|
+P|Contact d’urgence client||6B7280
+C|
+P|[Prénom Nom — téléphone]||
+/T
+P|||
+T|9184
+R
+C|F5F6F8
+P|CADRE CONTRACTUEL ET LIMITES||
+P|Tests réalisés sous couvert de [la convention d’audit] signée le [JJ/MM/AAAA] par [Prénom Nom, fonction]. [Limites éventuelles : serveur indisponible, tests réduits en production.] Les résultats reflètent l’état des systèmes pendant la période de test et ne garantissent pas l’absence d’autres vulnérabilités.||3A3F48
+/T
+P|03   DÉMARCHE      LECTURE TECHNIQUE ||
+P|Approche méthodologique||
+P|Une démarche reproductible, alignée sur les référentiels reconnus, du cadrage à la contre-vérification.||3A3F48
+P|Déroulement de la mission||
+T|1909,2073,1732,1912,1821,1701
+R
+C|F5F6F8
+P|01||FF8431
+P|Cadrage||
+P|Périmètre, règles d’engagement, autorisations||6B7280
+C|FFFFFF
+P|02||FF8431
+P|Reconnaissance||
+P|Collecte d’informations et cartographie||6B7280
+C|F5F6F8
+P|03||FF8431
+P|Analyse||
+P|Identification et qualification des vulnérabilités||6B7280
+C|FFFFFF
+P|04||FF8431
+P|Exploitation||
+P|Démonstration contrôlée de l’exploitabilité||6B7280
+C|F5F6F8
+P|05||FF8431
+P|Impact||
+P|Mesure des conséquences réelles||6B7280
+C|FFFFFF
+P|06||FF8431
+P|Restitution||
+P|Rapport, présentation, contre-vérification||6B7280
+/T
+P|Référentiels utilisés||
+T|2481,4898,1805
+R
+C|
+P|RÉFÉRENTIEL||6B7280
+C|
+P|USAGE DANS LA MISSION||6B7280
+C|
+P|PÉRIMÈTRE||6B7280
+R
+C|
+P|PTES||
+C|
+P|Structure générale du test d’intrusion||
+C|
+P|Tous||
+R
+C|
+P|OWASP WSTG / ASVS||
+C|
+P|Tests et exigences de sécurité applicative||
+C|
+P|Web||
+R
+C|
+P|OWASP API Security Top 10||
+C|
+P|Risques spécifiques aux API||
+C|
+P|API||
+R
+C|
+P|ANSSI||
+C|
+P|Guide d’hygiène informatique, recommandations de sécurité Active Directory et d’administration, référentiel PASSI||
+C|
+P|Infra., AD||
+R
+C|
+P|NIST SP 800-115||
+C|
+P|Bonnes pratiques de test technique||
+C|
+P|Tous||
+R
+C|
+P|MITRE ATT&CK||
+C|
+P|Classification des techniques observées||
+C|
+P|Tous||
+/T
+P|Notation des vulnérabilités — CVSS v4.0||
+P|Chaque vulnérabilité reçoit un score CVSS v4.0 (FIRST). Le score retenu est le CVSS-BTE (Base, Threat, Environmental) lorsque le contexte du client est connu, sinon le CVSS-B. Le vecteur complet figure dans chaque fiche.||3A3F48
+T|2268,2494,4422
+R
+C|
+P|GROUPE||6B7280
+C|
+P|MÉTRIQUES||6B7280
+C|
+P|CE QUI EST MESURÉ||6B7280
+R
+C|
+P|Exploitabilité||
+C|
+P|AV, AC, AT, PR, UI||
+C|
+P|Facilité d’exploitation||
+R
+C|
+P|Impact direct||
+C|
+P|VC, VI, VA||
+C|
+P|Effet sur le système vulnérable||
+R
+C|
+P|Impact indirect||
+C|
+P|SC, SI, SA||
+C|
+P|Effet sur les systèmes liés||
+R
+C|
+P|Menace||
+C|
+P|E||
+C|
+P|Existence d’un exploit public||
+R
+C|
+P|Environnement||
+C|
+P|CR, IR, AR||
+C|
+P|Importance de l’actif pour le client||
+/T
+P|Grille de criticité et délais de correction||
+T|2268,2494,4422
+R
+C|
+P|NIVEAU||6B7280
+C|
+P|SCORE CVSS V4.0||6B7280
+C|
+P|DÉLAI RECOMMANDÉ||6B7280
+R
+C|
+P| CRITIQUE |8B1A1A|FFFFFF
+C|
+P|9.0 – 10.0||
+C|
+P|Immédiat — moins de 7 jours||
+R
+C|
+P| ÉLEVÉE |D63A2F|FFFFFF
+C|
+P|7.0 – 8.9||
+C|
+P|Moins de 30 jours||
+R
+C|
+P| MOYENNE |E39B12|FFFFFF
+C|
+P|4.0 – 6.9||
+C|
+P|Moins de 90 jours||
+R
+C|
+P| FAIBLE |2F6FB0|FFFFFF
+C|
+P|0.1 – 3.9||
+C|
+P|Prochain cycle de maintenance||
+R
+C|
+P| INFORMATIVE |7A818C|FFFFFF
+C|
+P|0.0||
+C|
+P|Bonne pratique, à l’appréciation du client||
+/T
+P|Règles d’engagement||
+P|Aucune altération ni suppression de données de production.||3A3F48
+P|Arrêt immédiat et alerte du client en cas d’instabilité ou de découverte d’une compromission antérieure.||3A3F48
+P|Données sensibles consultées uniquement pour prouver l’impact, jamais extraites, et masquées dans ce rapport.||3A3F48
+P|Traçabilité complète des actions (journal en annexe) et nettoyage en fin de mission.||3A3F48
+P|04   ENVIRONNEMENT      LECTURE TECHNIQUE ||
+P|Environnement technique testé||
+P|Inventaire des actifs évalués et vue d’ensemble de l’architecture.||3A3F48
+P|Schéma d’architecture||
+T|9184
+R
+C|FAFAFB
+P|[ IMAGE ]||FF8431
+P|Insérer ici le schéma d’architecture du périmètre testé||3A3F48
+P|Zones réseau, flux principaux, points d’entrée testés||9AA0AA
+/T
+P|Inventaire des actifs testés||
+T|1928,2381,2948,1928
+R
+C|
+P|ACTIF||6B7280
+C|
+P|RÔLE||6B7280
+C|
+P|TECHNOLOGIE||6B7280
+C|
+P|EXPOSITION||6B7280
+R
+C|
+P|www.aptitudes.net||
+C|
+P|Site vitrine + API contact||
+C|
+P|nginx + Node.js/Express||
+C|
+P|Publique (Internet)||
+R
+C|
+P|portal.aptitudes.net||
+C|
+P|Portail / ERP||
+C|
+P|Odoo 19 (derriere Traefik)||
+C|
+P|Publique (Internet)||
+R
+C|
+P|share.aptitudes.net||
+C|
+P|Partage de fichiers||
+C|
+P|Nextcloud sur nginx/1.29.0||
+C|
+P|Publique (Internet)||
+R
+C|
+P|mail.aptitudes.net||
+C|
+P|Messagerie||
+C|
+P|Barracuda ESS (MX)||
+C|
+P|Publique (Internet)||
+/T
+P|Comptes utilisés pendant les tests||
+T|2268,2268,2268,2381
+R
+C|
+P|COMPTE||6B7280
+C|
+P|TYPE||6B7280
+C|
+P|FOURNI PAR||6B7280
+C|
+P|STATUT EN FIN DE MISSION||6B7280
+R
+C|
+P|[à compléter]||
+C|
+P|[à compléter]||
+C|
+P|[à compléter]||
+C|
+P|[à compléter]||
+/T
+P|05   RÉSULTATS      LECTURE TECHNIQUE ||
+P|Synthèse des résultats||
+P|Vue d’ensemble des constats : répartition par criticité, par périmètre, et registre complet.||3A3F48
+P|Répartition par niveau de criticité||
+T|1706,6906,572
+R
+C|
+P|Critique||3A3F48
+C|
+T|1,6689
+R
+C|F5F6F8
+P|||
+C|F5F6F8
+P|||
+/T
+P|||
+C|
+P|0||
+R
+C|
+P|Élevée||3A3F48
+C|
+T|1,6689
+R
+C|F5F6F8
+P|||
+C|F5F6F8
+P|||
+/T
+P|||
+C|
+P|0||
+R
+C|
+P|Moyenne||3A3F48
+C|
+T|5575,1115
+R
+C|E39B12
+P|||
+C|F5F6F8
+P|||
+/T
+P|||
+C|
+P|5||
+R
+C|
+P|Faible||3A3F48
+C|
+T|1115,5575
+R
+C|2F6FB0
+P|||
+C|F5F6F8
+P|||
+/T
+P|||
+C|
+P|1||
+R
+C|
+P|Informative||3A3F48
+C|
+T|1,6689
+R
+C|F5F6F8
+P|||
+C|F5F6F8
+P|||
+/T
+P|||
+C|
+P|0||
+/T
+P|Répartition par périmètre||
+T|1764,6906,514
+R
+C|
+P|www.aptitudes.net||3A3F48
+C|
+T|4460,2230
+R
+C|14161B
+P|||
+C|F5F6F8
+P|||
+/T
+P|||
+C|
+P|2||
+R
+C|
+P|portal.aptitudes.net||3A3F48
+C|
+T|4460,2230
+R
+C|14161B
+P|||
+C|F5F6F8
+P|||
+/T
+P|||
+C|
+P|2||
+R
+C|
+P|share.aptitudes.net||3A3F48
+C|
+T|4460,2230
+R
+C|14161B
+P|||
+C|F5F6F8
+P|||
+/T
+P|||
+C|
+P|2||
+/T
+P|Registre des vulnérabilités||
+T|646,2984,1812,934,1526,1281
+R
+C|
+P|ID||6B7280
+C|
+P|VULNÉRABILITÉ||6B7280
+C|
+P|ACTIF||6B7280
+C|
+P|CVSS||6B7280
+C|
+P|NIVEAU||6B7280
+C|
+P|STATUT||6B7280
+R
+C|
+P|V-01||
+C|
+P|Absence d'en-tetes de securite HTTP critiques||
+C|
+P|www.aptitudes.net||6B7280
+C|
+P|5.3||
+C|
+P| MOYENNE |E39B12|FFFFFF
+C|
+P|Ouverte||3A3F48
+R
+C|
+P|V-02||
+C|
+P|Suites de chiffrement TLS sans forward secrecy (portal)||
+C|
+P|portal.aptitudes.net||6B7280
+C|
+P|5.3||
+C|
+P| MOYENNE |E39B12|FFFFFF
+C|
+P|Ouverte||3A3F48
+R
+C|
+P|V-03||
+C|
+P|Suites de chiffrement TLS sans forward secrecy (share)||
+C|
+P|share.aptitudes.net||6B7280
+C|
+P|5.3||
+C|
+P| MOYENNE |E39B12|FFFFFF
+C|
+P|Ouverte||3A3F48
+R
+C|
+P|V-05||
+C|
+P|Serveur web obsolete et page de statut exposee||
+C|
+P|share.aptitudes.net||6B7280
+C|
+P|5.3||
+C|
+P| MOYENNE |E39B12|FFFFFF
+C|
+P|Ouverte||3A3F48
+R
+C|
+P|V-04||
+C|
+P|Desaccord de certificat SNI sur le portail||
+C|
+P|portal.aptitudes.net||6B7280
+C|
+P|4.3||
+C|
+P| MOYENNE |E39B12|FFFFFF
+C|
+P|Ouverte||3A3F48
+R
+C|
+P|V-06||
+C|
+P|Divulgation d'informations techniques (www)||
+C|
+P|www.aptitudes.net||6B7280
+C|
+P|3.7||
+C|
+P| FAIBLE |2F6FB0|FFFFFF
+C|
+P|Ouverte||3A3F48
+/T
+P|Registre trié par score décroissant. Chaque identifiant renvoie à sa fiche détaillée au chapitre 06.||9AA0AA
+P|||9AA0AA
+P|06   ANALYSE DÉTAILLÉE   LECTURE TECHNIQUE||FF8431
+P|||
+P|Analyse détaillée des vulnérabilités||1A1A1A
+P|Chaque vulnérabilité identifiée fait l’objet d’une fiche détaillée comprenant le score CVSS v4.0, la description technique, les preuves d’exploitation, l’impact et la recommandation de correction. Les fiches sont classées par score décroissant.||6B6B6B
+T|80,9826
+R
+C|E97132
+P|||
+C|FFF3EA
+P|MÉTHODE DE NOTATION||E97132
+P|Les scores sont calculés selon CVSS v4.0 (FIRST). Le score retenu est le CVSS-BTE lorsque le contexte environnemental du client est connu. Le vecteur complet figure dans chaque fiche. Les délais de correction recommandés suivent la grille définie au chapitre 03.||2C2C2C
+/T
+P|Fiches de vulnérabilités||2C2C2C
+T|644,604,1354,5502,66,548,1188
+R
+C|D4A017
+P|V-01||FFFFFF
+C|
+P|Absence d'en-tetes de securite HTTP critiques||2C2C2C
+C|
+P|5.3||2C2C2C
+C|D4A017
+P|MOYENNE||FFFFFF
+R
+C|F0F0F0
+P|ACTIF||6B6B6B
+C|F0F0F0
+P|CWE / CVE||6B6B6B
+C|F0F0F0
+P|VECTEUR CVSS||6B6B6B
+C|F0F0F0
+P|STATUT||6B6B6B
+R
+C|
+P|www.aptitudes.net||1A1A1A
+C|
+P|CWE-693||1A1A1A
+C|
+P|CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N||1A1A1A
+C|
+P|Ouverte||C0392B
+/T
+P|Description||2C2C2C
+P|Les reponses HTTP de www.aptitudes.net ne positionnent aucun des en-tetes de securite recommandes. L'application est ainsi exposee au clickjacking, au sniffing de type MIME et a l'absence de politique de securisation du contenu.||2C2C2C
+P|Preuves / Observations||2C2C2C
+P|■  En-tetes absents : X-Frame-Options, X-Content-Type-Options, Content-Security-Policy, Strict-Transport-Security, Referrer-Policy, X-XSS-Protection.||E97132
+P|■  Absence confirmee sur toutes les reponses, y compris les pages d'erreur Express.||E97132
+P|■  A l'inverse, portal et share positionnent correctement ces en-tetes.||E97132
+P|Impact technique et métier||2C2C2C
+P|Un attaquant peut tenter des attaques de clickjacking (iframe) ou exploiter l'absence de HSTS pour un downgrade. L'absence de CSP facilite l'exploitation d'eventuelles failles d'injection cote client.||2C2C2C
+T|80,9826
+R
+C|E97132
+P|||
+C|FFF3EA
+P|RECOMMANDATION DE REMÉDIATION||E97132
+P|Ajouter X-Frame-Options: DENY, X-Content-Type-Options: nosniff, une Content-Security-Policy restrictive, Strict-Transport-Security (max-age=31536000; includeSubDomains; preload), Referrer-Policy: strict-origin-when-cross-origin, sur toutes les reponses y compris les pages d'erreur.||2C2C2C
+/T
+P|||
+T|644,604,1354,5502,66,548,1188
+R
+C|D4A017
+P|V-02||FFFFFF
+C|
+P|Suites de chiffrement TLS sans forward secrecy (portal)||2C2C2C
+C|
+P|5.3||2C2C2C
+C|D4A017
+P|MOYENNE||FFFFFF
+R
+C|F0F0F0
+P|ACTIF||6B6B6B
+C|F0F0F0
+P|CWE / CVE||6B6B6B
+C|F0F0F0
+P|VECTEUR CVSS||6B6B6B
+C|F0F0F0
+P|STATUT||6B6B6B
+R
+C|
+P|portal.aptitudes.net||1A1A1A
+C|
+P|CWE-326||1A1A1A
+C|
+P|CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N||1A1A1A
+C|
+P|Ouverte||C0392B
+/T
+P|Description||2C2C2C
+P|Le service portal accepte en TLS 1.2 des suites de chiffrement a cle RSA statique, qui ne fournissent pas de confidentialite persistante (forward secrecy). La compromission future de la cle privee permettrait de dechiffrer les echanges passes.||2C2C2C
+P|Preuves / Observations||2C2C2C
+P|■  Suites statiques acceptees : AES128-GCM-SHA256, AES256-GCM-SHA384, AES128-SHA, AES256-SHA.||E97132
+P|■  Les suites ECDHE (avec forward secrecy) sont egalement disponibles mais non imposees.||E97132
+P|■  Certificat Let's Encrypt valide (CN=workspace.veone.net, SAN incluant portal.aptitudes.net).||E97132
+P|Impact technique et métier||2C2C2C
+P|Un acteur capable d'enregistrer le trafic chiffre et d'obtenir ulterieurement la cle privee pourrait dechiffrer retroactivement les communications.||2C2C2C
+T|80,9826
+R
+C|E97132
+P|||
+C|FFF3EA
+P|RECOMMANDATION DE REMÉDIATION||E97132
+P|Configurer le serveur pour n'accepter en TLS 1.2 que les suites ECDHE. Retirer AES128-GCM-SHA256, AES256-GCM-SHA384, AES128-SHA et AES256-SHA.||2C2C2C
+/T
+P|||
+T|644,604,1354,5502,66,548,1188
+R
+C|D4A017
+P|V-03||FFFFFF
+C|
+P|Suites de chiffrement TLS sans forward secrecy (share)||2C2C2C
+C|
+P|5.3||2C2C2C
+C|D4A017
+P|MOYENNE||FFFFFF
+R
+C|F0F0F0
+P|ACTIF||6B6B6B
+C|F0F0F0
+P|CWE / CVE||6B6B6B
+C|F0F0F0
+P|VECTEUR CVSS||6B6B6B
+C|F0F0F0
+P|STATUT||6B6B6B
+R
+C|
+P|share.aptitudes.net||1A1A1A
+C|
+P|CWE-326||1A1A1A
+C|
+P|CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N||1A1A1A
+C|
+P|Ouverte||C0392B
+/T
+P|Description||2C2C2C
+P|Le service share accepte un grand nombre de suites TLS 1.2 a cle RSA statique (20 suites identifiees), sans forward secrecy.||2C2C2C
+P|Preuves / Observations||2C2C2C
+P|■  20 suites statiques RSA acceptees en TLS 1.2, en plus des 12 suites ECDHE.||E97132
+P|■  Presence de suites CCM8 a blocs de 64 bits (AES256-CCM8, AES128-CCM8) - Sweet32 theorique.||E97132
+P|■  Certificat wildcard *.aptitudes.net (GoGetSSL).||E97132
+P|Impact technique et métier||2C2C2C
+P|Meme risque de dechiffrement retroactif que V-02, avec une surface plus large du fait du nombre de suites statiques.||2C2C2C
+T|80,9826
+R
+C|E97132
+P|||
+C|FFF3EA
+P|RECOMMANDATION DE REMÉDIATION||E97132
+P|Restreindre la configuration nginx aux seules suites ECDHE en TLS 1.2 et retirer les 20 suites statiques ainsi que les suites CCM8 a blocs de 64 bits.||2C2C2C
+/T
+P|||
+T|644,604,1354,5502,66,548,1188
+R
+C|D4A017
+P|V-05||FFFFFF
+C|
+P|Serveur web obsolete et page de statut exposee||2C2C2C
+C|
+P|5.3||2C2C2C
+C|D4A017
+P|MOYENNE||FFFFFF
+R
+C|F0F0F0
+P|ACTIF||6B6B6B
+C|F0F0F0
+P|CWE / CVE||6B6B6B
+C|F0F0F0
+P|VECTEUR CVSS||6B6B6B
+C|F0F0F0
+P|STATUT||6B6B6B
+R
+C|
+P|share.aptitudes.net||1A1A1A
+C|
+P|CWE-1104||1A1A1A
+C|
+P|CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N||1A1A1A
+C|
+P|Ouverte||C0392B
+/T
+P|Description||2C2C2C
+P|Le serveur share expose une version nginx (1.29.0) divulguee dans l'en-tete Server, et rend la page /server-status accessible publiquement, ce qui divulgue des informations sur l'etat du serveur.||2C2C2C
+P|Preuves / Observations||2C2C2C
+P|■  En-tete Server: nginx/1.29.0 (version divulguee).||E97132
+P|■  GET /server-status renvoie 200 OK publiquement.||E97132
+P|■  Fichiers sensibles (.git, .env, .htaccess, .ssh) correctement proteges (403).||E97132
+P|Impact technique et métier||2C2C2C
+P|La divulgation de version facilite le ciblage de vulnerabilites connues ; la page de statut peut reveler des informations operationnelles utiles a un attaquant.||2C2C2C
+T|80,9826
+R
+C|E97132
+P|||
+C|FFF3EA
+P|RECOMMANDATION DE REMÉDIATION||E97132
+P|Mettre a jour nginx vers une version supportee, masquer l'en-tete de version (server_tokens off) et restreindre /server-status par IP ou authentification.||2C2C2C
+/T
+P|||
+T|644,604,1354,5502,66,548,1188
+R
+C|D4A017
+P|V-04||FFFFFF
+C|
+P|Desaccord de certificat SNI sur le portail||2C2C2C
+C|
+P|4.3||2C2C2C
+C|D4A017
+P|MOYENNE||FFFFFF
+R
+C|F0F0F0
+P|ACTIF||6B6B6B
+C|F0F0F0
+P|CWE / CVE||6B6B6B
+C|F0F0F0
+P|VECTEUR CVSS||6B6B6B
+C|F0F0F0
+P|STATUT||6B6B6B
+R
+C|
+P|portal.aptitudes.net||1A1A1A
+C|
+P|CWE-295||1A1A1A
+C|
+P|CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N||1A1A1A
+C|
+P|Ouverte||C0392B
+/T
+P|Description||2C2C2C
+P|Lorsqu'une connexion est etablie sans indication SNI, le reverse proxy Traefik presente son certificat auto-signe par defaut (TRAEFIK DEFAULT CERT) au lieu du certificat Let's Encrypt valide pour portal.aptitudes.net.||2C2C2C
+P|Preuves / Observations||2C2C2C
+P|■  Avec SNI : certificat valide CN=workspace.veone.net.||E97132
+P|■  Sans SNI (par IP) : certificat Traefik auto-signe par defaut.||E97132
+P|■  Comportement confirme via openssl s_client avec et sans -servername.||E97132
+P|Impact technique et métier||2C2C2C
+P|Peut faciliter des erreurs de configuration cote client et reduit la lisibilite de la chaine de confiance. Impact confidentialite limite.||2C2C2C
+T|80,9826
+R
+C|E97132
+P|||
+C|FFF3EA
+P|RECOMMANDATION DE REMÉDIATION||E97132
+P|Definir le certificat Let's Encrypt valide comme certificat par defaut du proxy, ou imposer l'usage du SNI pour toutes les connexions.||2C2C2C
+/T
+P|||
+T|644,604,1354,5502,66,548,1188
+R
+C|2F6FB0
+P|V-06||FFFFFF
+C|
+P|Divulgation d'informations techniques (www)||2C2C2C
+C|
+P|3.7||2C2C2C
+C|2F6FB0
+P|FAIBLE||FFFFFF
+R
+C|F0F0F0
+P|ACTIF||6B6B6B
+C|F0F0F0
+P|CWE / CVE||6B6B6B
+C|F0F0F0
+P|VECTEUR CVSS||6B6B6B
+C|F0F0F0
+P|STATUT||6B6B6B
+R
+C|
+P|www.aptitudes.net||1A1A1A
+C|
+P|CWE-200||1A1A1A
+C|
+P|CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N||1A1A1A
+C|
+P|Ouverte||C0392B
+/T
+P|Description||2C2C2C
+P|www.aptitudes.net divulgue la technologie serveur via l'en-tete X-Powered-By: Express et renvoie des messages d'erreur 404 verbeux reprenant le chemin demande.||2C2C2C
+P|Preuves / Observations||2C2C2C
+P|■  En-tete X-Powered-By: Express present sur les reponses.||E97132
+P|■  Erreur 404 renvoyant 'Cannot GET /chemin-demande' dans le corps.||E97132
+P|■  Methodes HTTP non supportees (PUT, DELETE, PATCH, OPTIONS) renvoient 404 au lieu de 405.||E97132
+P|Impact technique et métier||2C2C2C
+P|Facilite la reconnaissance par un attaquant (identification de la stack applicative). Impact direct faible.||2C2C2C
+T|80,9826
+R
+C|E97132
+P|||
+C|FFF3EA
+P|RECOMMANDATION DE REMÉDIATION||E97132
+P|Supprimer ou banaliser l'en-tete X-Powered-By, configurer des pages d'erreur generiques et renvoyer 405 avec un en-tete Allow pour les methodes non supportees.||2C2C2C
+/T
+P|||
+P|||
+P|||
+P|07   ÉVALUATION DES RISQUES   LECTURE TECHNIQUE||FF8431
+P|||
+P|Évaluation des risques et impacts métier||1A1A1A
+P|Cette section traduit les vulnérabilités techniques en risques métier concrets et évalue les scénarios d’attaque les plus crédibles au regard du contexte du client.||6B6B6B
+P|7.1  Matrice de criticité consolidée||2C2C2C
+T|1650,1650,1650,1650,1650,1656
+R
+C|2C2C2C
+P|Probabilité → Impact ↓||FFFFFF
+C|2C2C2C
+P|Très faible||FFFFFF
+C|2C2C2C
+P|Faible||FFFFFF
+C|2C2C2C
+P|Moyenne||FFFFFF
+C|2C2C2C
+P|Élevée||FFFFFF
+C|2C2C2C
+P|Très élevée||FFFFFF
+R
+C|F0F0F0
+P|Critique||1A1A1A
+C|FFF9E6
+P|||
+C|FDEBD0
+P|||
+C|F5B7B1
+P|||1A1A1A
+C|C0392B
+P|||FFFFFF
+C|C0392B
+P|||
+R
+C|F0F0F0
+P|Élevé||1A1A1A
+C|D5F5E3
+P|||
+C|FFF9E6
+P|||
+C|FDEBD0
+P|||1A1A1A
+C|F5B7B1
+P|||1A1A1A
+C|C0392B
+P|||
+R
+C|F0F0F0
+P|Moyen||1A1A1A
+C|D5F5E3
+P|||
+C|D5F5E3
+P|||1A1A1A
+C|FFF9E6
+P|V-01  V-02  V-03  V-05  V-04||1A1A1A
+C|FDEBD0
+P|||
+C|F5B7B1
+P|||
+R
+C|F0F0F0
+P|Faible||1A1A1A
+C|D5F5E3
+P|||
+C|D5F5E3
+P|V-06||
+C|D5F5E3
+P|||
+C|FFF9E6
+P|||
+C|FFF9E6
+P|||
+/T
+P|Lecture : aucun constat ne se situe en zone de risque eleve ou critique. Les ecarts releves relevent du durcissement et sont a traiter dans le cadre d'une amelioration continue.||6B6B6B
+P|7.2  Scénario d’attaque le plus préoccupant||2C2C2C
+T|80,9826
+R
+C|C0392B
+P|||
+C|FDF2F2
+P|CHAÎNE D’ATTAQUE RÉALISTE||C0392B
+P|Aucune chaine d'exploitation n'a ete demontree. Le test etait non destructif et limite a la reconnaissance et au fingerprinting : ni injection, ni authentification faible, ni escalade n'ont ete identifiees sur le perimetre externe. Les constats concernent la configuration (en-tetes HTTP, suites TLS, version de serveur) et non une faille exploitable directement.||2C2C2C
+/T
+P|7.3  Impacts métier par domaine||2C2C2C
+T|2400,4200,3306
+R
+C|2C2C2C
+P|DOMAINE||FFFFFF
+C|2C2C2C
+P|IMPACT POTENTIEL||FFFFFF
+C|2C2C2C
+P|VULNÉRABILITÉS LIÉES||FFFFFF
+R
+C|F7F7F7
+P|Confidentialite des donnees||1A1A1A
+C|
+P|Affaiblissement de la protection des echanges TLS (suites sans forward secrecy) ; absence d'en-tetes limitant les fuites cote client.||1A1A1A
+C|
+P|V-02, V-03, V-01||1A1A1A
+R
+C|F7F7F7
+P|Integrite des systemes||1A1A1A
+C|
+P|Aucun vecteur d'alteration identifie. Risque residuel lie au durcissement incomplet.||1A1A1A
+C|
+P|V-01||1A1A1A
+R
+C|F7F7F7
+P|Disponibilite des services||1A1A1A
+C|
+P|Aucun impact de disponibilite identifie sur le perimetre externe.||1A1A1A
+C|
+P|-||1A1A1A
+R
+C|F7F7F7
+P|Conformite & reputation||1A1A1A
+C|
+P|Ecarts de durcissement (en-tetes, TLS, version serveur) susceptibles d'etre releves lors d'un audit de conformite.||1A1A1A
+C|
+P|V-01, V-03, V-05||1A1A1A
+R
+C|F7F7F7
+P|Exposition technique||1A1A1A
+C|
+P|Divulgation d'informations techniques (version serveur, stack applicative, page de statut) facilitant la reconnaissance.||1A1A1A
+C|
+P|V-05, V-06||1A1A1A
+/T
+P|7.4  Synthèse des risques résiduels||2C2C2C
+P|Le niveau de risque global du perimetre externe teste est evalue a MODERE. Aucune vulnerabilite critique ni chaine d'exploitation directe n'a ete identifiee ; les ecarts releves relevent du durcissement (en-tetes HTTP, configuration TLS, mise a jour serveur).||1A1A1A
+P|L'application des recommandations de severite moyenne (chapitre 08) ramenerait le risque residuel a un niveau FAIBLE, sous reserve d'une contre-verification.||1A1A1A
+T|80,9826
+R
+C|E97132
+P|||
+C|FFF3EA
+P|POINT D’ATTENTION DIRECTION||E97132
+P|Aucune action d'urgence n'est requise. Aptitude Services recommande de planifier les mesures de durcissement sous 30 a 60 jours, puis une contre-verification ciblee des points corriges.||2C2C2C
+/T
+P|||
+P|||
+P|08   REMÉDIATION      LECTURE TECHNIQUE ||
+P|Recommandations de remédiation||
+P|Les mesures correctives classées par priorité, de l’action immédiate au chantier de fond.||3A3F48
+P| MOYENNE    Priorité 1 — Court terme   ·   sous 30 jours|E39B12|FFFFFF
+P|Deployer les six en-tetes de securite HTTP manquants sur www.aptitudes.net (V-01).||3A3F48
+P|Durcir la configuration TLS de portal et share : n'accepter que les suites ECDHE (V-02, V-03).||3A3F48
+P|Mettre a jour nginx et restreindre l'acces a /server-status sur share (V-05).||3A3F48
+P|Corriger le certificat par defaut du proxy portal (V-04).||3A3F48
+P| FAIBLE    Priorité 2 — Long terme   ·   prochain cycle de maintenance|2F6FB0|FFFFFF
+P|Masquer les informations techniques et normaliser les reponses d'erreur sur www (V-06).||3A3F48
+P|||
+T|9184
+R
+C|FFF3EA
+P|BONNE PRATIQUE||C2571A
+P|Après correction, Aptitude Services recommande une contre-vérification ciblée des vulnérabilités de priorité 1 et 2 pour confirmer l’efficacité des mesures appliquées.||3A3F48
+/T
+P|09   PILOTAGE      LECTURE TECHNIQUE ||
+P|Plan d’action correctif||
+P|Le plan à suivre, avec responsables et échéances, pour piloter la correction jusqu’à la contre-vérification.||3A3F48
+P|Feuille de route||
+T|2910,227,2910,227,2910
+R
+C|F5F6F8
+P|0 – 7 JOURS||6B7280
+P|Stopper les risques majeurs||
+P|—  [Action P1]||3A3F48
+P|—  [Action P1]||3A3F48
+C|
+P|||
+C|F5F6F8
+P|8 – 30 JOURS||6B7280
+P|Réduire l’exposition||
+P|—  [Action P2]||3A3F48
+P|—  [Action P2]||3A3F48
+P|—  [Action P2]||3A3F48
+C|
+P|||
+C|F5F6F8
+P|31 – 90 JOURS||6B7280
+P|Renforcer durablement||
+P|—  [Action P3]||3A3F48
+P|—  [Action P3]||3A3F48
+/T
+P|Suivi des actions||
+T|1700,910,2238,1722,1283,1331
+R
+C|
+P|ACTION||6B7280
+C|
+P|RÉF.||6B7280
+C|
+P|RESPONSABLE||6B7280
+C|
+P|ÉCHÉANCE||6B7280
+C|
+P|EFFORT||6B7280
+C|
+P|STATUT||6B7280
+R
+C|
+P|Deployer les en-tetes de securite HTTP (V-01)||
+C|
+P|V-01||
+C|
+P|[Equipe web]||
+C|
+P|[JJ/MM]||
+C|
+P|Faible||
+C|
+P|A faire||
+R
+C|
+P|Durcir la configuration TLS (V-02, V-03)||
+C|
+P|V-02, V-03||
+C|
+P|[Equipe infra]||
+C|
+P|[JJ/MM]||
+C|
+P|Faible||
+C|
+P|A faire||
+R
+C|
+P|Mettre a jour nginx et restreindre /server-status (V-05)||
+C|
+P|V-05||
+C|
+P|[Equipe infra]||
+C|
+P|[JJ/MM]||
+C|
+P|Faible||
+C|
+P|A faire||
+R
+C|
+P|Corriger le certificat par defaut du proxy (V-04)||
+C|
+P|V-04||
+C|
+P|[Equipe infra]||
+C|
+P|[JJ/MM]||
+C|
+P|Faible||
+C|
+P|A faire||
+R
+C|
+P|Masquer les informations techniques sur www (V-06)||
+C|
+P|V-06||
+C|
+P|[Equipe web]||
+C|
+P|[JJ/MM]||
+C|
+P|Faible||
+C|
+P|A faire||
+/T
+P|Contre-vérification||
+T|2835,6349
+R
+C|
+P|Date prévue||6B7280
+C|
+P|[JJ/MM/AAAA]||
+R
+C|
+P|Périmètre||6B7280
+C|
+P|[Vulnérabilités de priorité 1 et 2]||
+R
+C|
+P|Résultat||6B7280
+C|
+P|[À compléter après la contre-vérification]||
+/T
+P|10   CONCLUSION      LECTURE DIRECTION ||
+P|Conclusion et recommandations stratégiques||
+P|Le bilan de la mission et les orientations pour renforcer durablement la sécurité.||3A3F48
+P|Bilan||
+P|Le test d'intrusion externe non destructif sur aptitudes.net n'a revele aucune vulnerabilite critique permettant une compromission directe. La surface d'attaque est limitee et bien segmentee. Les ameliorations prioritaires concernent le durcissement HTTP de www, la configuration TLS de portal et share, et la mise a jour du serveur web de share. La mise en oeuvre des recommandations de severite moyenne est recommandee sous 30 a 60 jours.||3A3F48
+P|Orientations stratégiques||
+P|Gouvernance  [Formaliser une politique de gestion des vulnérabilités avec des délais de correction suivis.]||
+P|Identités  [Renforcer la gestion des comptes à privilèges et l’authentification forte.]||
+P|Développement  [Intégrer la sécurité dès la conception des applications.]||
+P|Détection  [Améliorer la supervision et la capacité de réponse aux incidents.]||
+P|Contrôle continu  [Planifier des tests d’intrusion réguliers et une contre-vérification après correction.]||
+P|||
+T|9184
+R
+C|FFF3EA
+P|ACCOMPAGNEMENT||C2571A
+P|Aptitude Services reste à la disposition de Aptitude Services pour accompagner la mise en œuvre des recommandations et réaliser la contre-vérification.||3A3F48
+/T
+P|Validation du rapport||
+P|||
+T|4309,567,4309
+R
+C|
+P|APTITUDE SERVICES||6B7280
+P|[Prénom Nom]||
+P|Chef de mission||3A3F48
+P|Date : [JJ/MM/AAAA]||9AA0AA
+C|
+P|||
+C|
+P|Aptitude Services||6B7280
+P|[Prénom Nom]||
+P|[RSSI / DSI]||3A3F48
+P|Date : [JJ/MM/AAAA]||9AA0AA
+/T
+P|A   COMPLÉMENTS      LECTURE TECHNIQUE ||
+P|Annexes||
+P|Éléments de traçabilité et de référence à l’appui du rapport.||3A3F48
+P|A. Journal d’activité||
+T|2154,1587,1928,3515
+R
+C|
+P|DATE / HEURE (GMT)||6B7280
+C|
+P|IP SOURCE||6B7280
+C|
+P|CIBLE||6B7280
+C|
+P|ACTION||6B7280
+R
+C|
+P|[JJ/MM/AAAA HH:MM]||
+C|
+P|[x.x.x.x]||
+C|
+P|[Cible]||
+C|
+P|[Action réalisée]||
+R
+C|
+P|[JJ/MM/AAAA HH:MM]||
+C|
+P|[x.x.x.x]||
+C|
+P|[Cible]||
+C|
+P|[Action réalisée]||
+/T
+P|B. Nettoyage de fin de mission||
+T|2494,3061,1814,1814
+R
+C|
+P|ÉLÉMENT CRÉÉ||6B7280
+C|
+P|EMPLACEMENT||6B7280
+C|
+P|CRÉÉ LE||6B7280
+C|
+P|RETIRÉ LE||6B7280
+R
+C|
+P|[Compte / fichier]||
+C|
+P|[Hôte / chemin]||
+C|
+P|[JJ/MM]||
+C|
+P|[JJ/MM]||
+/T
+P|||
+P|☐   Comptes de test désactivés ou supprimés||FF8431
+P|☐   Fichiers et outils déposés retirés||FF8431
+P|☐   Configurations modifiées restaurées||FF8431
+P|☐   Client informé de la fin des tests||FF8431
+P|C. Glossaire||
+T|2494,6690
+R
+C|
+P|TERME||6B7280
+C|
+P|DÉFINITION||6B7280
+R
+C|
+P|CVSS||
+C|
+P|Système standard de notation de la gravité des vulnérabilités||
+R
+C|
+P|CVE||
+C|
+P|Identifiant public d’une vulnérabilité connue||
+R
+C|
+P|CWE||
+C|
+P|Catalogue des types de faiblesses logicielles||
+R
+C|
+P|Active Directory||
+C|
+P|Annuaire Microsoft de gestion des identités et des accès||
+R
+C|
+P|Contre-vérification||
+C|
+P|Nouveau test ciblé pour confirmer qu’une correction est efficace||
+R
+C|
+P|[Terme]||
+C|
+P|[Définition]||
+/T
+P|D. Références||
+P|FIRST — Common Vulnerability Scoring System v4.0||3A3F48
+P|OWASP — Web Security Testing Guide, ASVS, API Security Top 10||3A3F48
+P|PTES — Penetration Testing Execution Standard||3A3F48
+P|ANSSI — Guide d’hygiène informatique et recommandations de sécurité||3A3F48
+P|NIST SP 800-115 — Technical Guide to Information Security Testing||3A3F48
+P|MITRE ATT&CK||3A3F48
+P|E. Avertissement||
+P|Ce rapport reflète l’état de sécurité des systèmes testés pendant la période indiquée, dans les limites du périmètre et du temps alloués. Il ne garantit pas l’absence d’autres vulnérabilités. Aptitude Services ne saurait être tenu responsable de l’usage de ce document en dehors du cadre de la mission.||3A3F48
+== word/footer1.xml
+P|CONFIDENTIEL  ·  Diffusion restreinte  ·  Réf. APT-PT-2026-001  ·  v1.01 / 1||FF8431
+== word/header1.xml
+P|Rapport de test d’intrusion  ·  Aptitude Services||

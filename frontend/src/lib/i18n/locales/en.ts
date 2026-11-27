@@ -24,6 +24,21 @@ export const en = {
         theme: 'Theme',
         uploadFile: 'Upload file',
     },
+    report: {
+        copied: 'Report copied to clipboard',
+        copyFailed: 'Failed to copy report to clipboard',
+        copyToClipboard: 'Copy to clipboard',
+        downloadMd: 'Download MD',
+        downloadPdf: 'Download PDF',
+        downloadWord: 'Download Word report',
+        findingsDropped_one: '{{count}} finding without a level or a score was left out of the Word report',
+        findingsDropped_other: '{{count}} findings without a level or a score were left out of the Word report',
+        findingsMissing:
+            'No FINDINGS block in this flow: the Word report is built only from the findings the agents report (see report-generator/README.md)',
+        openWebView: 'Open web view',
+        title: 'Report',
+        wordFailed: 'Failed to generate the Word report',
+    },
 };
 
 export type Translation = typeof en;
