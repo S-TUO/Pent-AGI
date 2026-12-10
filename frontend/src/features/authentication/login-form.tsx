@@ -248,7 +248,7 @@ function LoginForm({ providers, returnUrl = routes.newFlow }: LoginFormProps) {
                         )}
                     />
 
-                    <FormSubmitButton className="w-full">
+                    <FormSubmitButton className="bg-brand text-brand-foreground hover:bg-brand/90 w-full">
                         <span>{t('auth.signIn')}</span>
                     </FormSubmitButton>
 

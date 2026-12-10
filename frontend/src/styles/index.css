@@ -166,6 +166,8 @@
     --color-popover-foreground: var(--popover-foreground);
     --color-primary: var(--primary);
     --color-primary-foreground: var(--primary-foreground);
+    --color-brand: var(--brand);
+    --color-brand-foreground: var(--brand-foreground);
     --color-link: var(--link);
     --color-secondary: var(--secondary);
     --color-secondary-foreground: var(--secondary-foreground);
@@ -281,21 +283,22 @@
         --card-foreground: oklch(0.32 0 0);
         --popover: oklch(1 0 0);
         --popover-foreground: oklch(0.32 0 0);
-        /* Aptitude Services brand: institutional orange #f58436 = oklch(0.727 0.164 51.3), dark companion
-           #a85a25 = oklch(0.551 0.121 51.3). White on the orange is 2.55:1, hence the dark foreground. */
-        --primary: oklch(0.727 0.164 51.3);
-        --primary-foreground: oklch(0.2 0.04 51);
+        --primary: oklch(0.25 0.14 245);
+        --primary-foreground: oklch(1 0 0);
         --secondary: oklch(0.97 0 240);
         --secondary-foreground: oklch(0.45 0.03 240);
         --muted: oklch(0.98 0 240);
         --muted-foreground: oklch(0.55 0.02 240);
-        --accent: oklch(0.97 0.025 60);
+        --accent: oklch(0.9 0.03 245);
         --accent-foreground: oklch(0.32 0 0);
         --destructive: oklch(0.54 0.21 25);
         --destructive-foreground: oklch(1 0 0);
         --border: oklch(0.91 0.01 240);
         --input: oklch(0.91 0.01 240);
-        --ring: oklch(0.551 0.121 51.3);
+        --ring: oklch(0.25 0.14 245);
+        /* Aptitude orange #f58436, shared by both themes. White on it is 2.55:1, hence the dark foreground. */
+        --brand: oklch(0.727 0.164 51.3);
+        --brand-foreground: oklch(0.2 0.04 51);
         --chart-1: oklch(0.25 0.14 245);
         --chart-2: oklch(0.38 0.18 245);
         --chart-3: oklch(0.5 0.22 245);
@@ -303,18 +306,18 @@
         --chart-5: oklch(0.55 0.14 245);
         --sidebar: oklch(0.98 0 240);
         --sidebar-foreground: oklch(0.32 0 0);
-        --sidebar-primary: oklch(0.727 0.164 51.3);
-        --sidebar-primary-foreground: oklch(0.2 0.04 51);
-        --sidebar-accent: oklch(0.97 0.025 60);
+        --sidebar-primary: oklch(0.25 0.14 245);
+        --sidebar-primary-foreground: oklch(1 0 0);
+        --sidebar-accent: oklch(0.9 0.03 245);
         --sidebar-accent-foreground: oklch(0.32 0 0);
         --sidebar-border: oklch(0.93 0.01 240);
-        --sidebar-ring: oklch(0.551 0.121 51.3);
-        /* Link TEXT. --primary is a fill (paired with a dark --primary-foreground) and cannot double as
-           text: the orange measures 2.55:1 on white, and no lightness clears AA in both roles at once. */
-        --link: oklch(0.551 0.121 51.3);
+        --sidebar-ring: oklch(0.25 0.14 245);
+        /* Link TEXT. --primary is a fill (paired with white --primary-foreground) and cannot double as
+           text: on dark it measures 3.12:1 on --card, and no lightness clears AA in both roles at once. */
+        --link: oklch(0.25 0.14 245);
         /* Editor highlight TEXT, tuned for readable contrast on the editor surface (unlike --primary, a fill
-           color that fails WCAG AA as text on light). Four distinct hues so adjacent tokens don't blur:
-           link = blue 245; variable = green 155 (matches the panel's "used" badge); tag = violet 300;
+           color that fails WCAG AA as text on dark). Four distinct hues so adjacent tokens don't blur:
+           link = theme blue 245; variable = green 155 (matches the panel's "used" badge); tag = violet 300;
            inline code = red 25 on a visible chip.
            --editor-code-bg is the opaque inline-code + code-block chip. Don't fold these back into --primary. */
         --editor-accent: oklch(0.25 0.12 245);
@@ -362,19 +365,19 @@
         --card-foreground: oklch(0.92 0 0);
         --popover: oklch(0.2 0.03 245);
         --popover-foreground: oklch(0.92 0 0);
-        --primary: oklch(0.727 0.164 51.3);
-        --primary-foreground: oklch(0.2 0.04 51);
+        --primary: oklch(0.5 0.16 245);
+        --primary-foreground: oklch(1 0 0);
         --secondary: oklch(0.25 0.04 245);
         --secondary-foreground: oklch(0.92 0 0);
         --muted: oklch(0.22 0.03 245);
         --muted-foreground: oklch(0.72 0 0);
-        --accent: oklch(0.3 0.06 50);
-        --accent-foreground: oklch(0.92 0.02 51);
+        --accent: oklch(0.24 0.09 245);
+        --accent-foreground: oklch(0.92 0.02 245);
         --destructive: oklch(0.64 0.21 25);
         --destructive-foreground: oklch(1 0 0);
         --border: oklch(0.3 0.04 245);
         --input: oklch(0.3 0.04 245);
-        --ring: oklch(0.727 0.164 51.3);
+        --ring: oklch(0.5 0.16 245);
         --chart-1: oklch(0.5 0.16 245);
         --chart-2: oklch(0.6 0.2 245);
         --chart-3: oklch(0.7 0.22 245);
@@ -382,13 +385,13 @@
         --chart-5: oklch(0.74 0.14 245);
         --sidebar: oklch(0.15 0.02 245);
         --sidebar-foreground: oklch(0.92 0 0);
-        --sidebar-primary: oklch(0.727 0.164 51.3);
-        --sidebar-primary-foreground: oklch(0.2 0.04 51);
-        --sidebar-accent: oklch(0.3 0.06 50);
-        --sidebar-accent-foreground: oklch(0.92 0.02 51);
+        --sidebar-primary: oklch(0.5 0.16 245);
+        --sidebar-primary-foreground: oklch(1 0 0);
+        --sidebar-accent: oklch(0.24 0.09 245);
+        --sidebar-accent-foreground: oklch(0.92 0.02 245);
         --sidebar-border: oklch(0.3 0.04 245);
-        --sidebar-ring: oklch(0.727 0.164 51.3);
-        --link: oklch(0.727 0.164 51.3);
+        --sidebar-ring: oklch(0.5 0.16 245);
+        --link: oklch(0.68 0.13 245);
         --editor-accent: oklch(0.68 0.13 245);
         --editor-variable: oklch(0.72 0.12 155);
         --editor-tag: oklch(0.68 0.13 300);
@@ -890,7 +893,7 @@
    node the user could not see was selected. prosemirror-view ships an outline rule for this, but its
    stylesheet is imported nowhere and tiptap's injected CSS carries no equivalent. */
 .tiptap-content .ProseMirror .ProseMirror-selectednode {
-    outline: 2px solid var(--ring);
+    outline: 2px solid var(--primary);
     outline-offset: 2px;
 }
 
