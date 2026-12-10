@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "client": "Aptitude Services",
+    "perimetre_titre": "Application web, API et infrastructure exposee",
+    "reference": "APT-PT-2026-001",
+    "periode": "18/11/2026",
+    "date_rapport": "18/11/2026",
+    "version": "1.0 - Finale",
+    "type_test": "Externe",
+    "classification": "Confidentiel - Diffusion restreinte",
+    "statut": "FINAL",
+    "approche": "Boite grise - non destructif, lecture seule"
+  },
+  "resume": {
+    "niveau_global": "MODERE",
+    "conclusion": "Aucune vulnerabilite critique ni exploitable a distance n'a ete identifiee sur le perimetre externe d'aptitudes.net. La surface d'attaque est limitee et bien segmentee entre trois sous-domaines actifs (www, portal, share). Les ecarts releves relevent du durcissement : en-tetes de securite manquants sur www, suites TLS sans forward secrecy sur portal et share, serveur nginx obsolete et page de statut exposee sur share.",
+    "figures": {"critiques": 0, "elevees": 0, "moyennes": 5, "faibles": 1, "info": 0},
+    "total_phrase": "6 constats au total sur 3 perimetres actifs testes (www, portal, share).",
+    "constats": [
+      "Absence de six en-tetes de securite HTTP sur www.aptitudes.net - expose au clickjacking et au sniffing de type MIME.",
+      "Suites de chiffrement TLS sans forward secrecy acceptees sur portal et share - affaiblit la confidentialite des echanges a long terme.",
+      "Serveur nginx obsolete (1.29.0) et page /server-status exposee publiquement sur share.aptitudes.net."
+    ],
+    "points_forts": [
+      "Uniquement TLS 1.2 et 1.3 actifs ; protocoles anciens (SSLv2, SSLv3, TLS 1.0 et 1.1) desactives sur toutes les cibles.",
+      "En-tetes de securite complets et HSTS avec preload presents sur portal et share.",
+      "Aucune injection SQL, XSS reflechi, redirection ouverte ni mauvaise configuration CORS detectee."
+    ],
+    "decisions": [
+      ["MOYENNE", "Deployer les six en-tetes de securite manquants sur www.aptitudes.net", "Sous 30 jours"],
+      ["MOYENNE", "Durcir la configuration TLS (retirer les suites sans forward secrecy) sur portal et share", "Sous 30 jours"],
+      ["MOYENNE", "Mettre a jour nginx et restreindre l'acces a /server-status sur share", "Sous 30 jours"]
+    ]
+  },
+  "cadre": {
+    "contexte": "Aptitude Services a realise un test d'intrusion externe non destructif sur le domaine aptitudes.net le 18 novembre 2026, afin d'evaluer la surface d'attaque exposee sur Internet et le niveau de durcissement des services publics.",
+    "objectifs": [
+      "Cartographier la surface d'attaque exposee (sous-domaines, services, technologies).",
+      "Identifier les vulnerabilites exploitables depuis Internet sans authentification.",
+      "Evaluer la configuration TLS et les bonnes pratiques de durcissement web."
+    ],
+    "perimetre_inclus": [
+      ["www.aptitudes.net", "Application web", "135.125.76.250", "https://www.aptitudes.net"],
+      ["portal.aptitudes.net", "Application (Odoo 19)", "135.125.76.74", "https://portal.aptitudes.net"],
+      ["share.aptitudes.net", "Application (Nextcloud)", "135.125.76.63", "https://share.aptitudes.net"],
+      ["mail.aptitudes.net", "Messagerie", "-", "Aucun service web sur 443"]
+    ],
+    "hors_perimetre": [
+      "Tests de deni de service et tests de charge.",
+      "Ingenierie sociale et hameconnage.",
+      "Exploitation intrusive et actions destructrices."
+    ]
+  },
+  "environnement": {
+    "actifs": [
+      ["www.aptitudes.net", "Site vitrine + API contact", "nginx + Node.js/Express", "Publique (Internet)"],
+      ["portal.aptitudes.net", "Portail / ERP", "Odoo 19 (derriere Traefik)", "Publique (Internet)"],
+      ["share.aptitudes.net", "Partage de fichiers", "Nextcloud sur nginx/1.29.0", "Publique (Internet)"],
+      ["mail.aptitudes.net", "Messagerie", "Barracuda ESS (MX)", "Publique (Internet)"]
+    ]
+  },
+  "vulnerabilites": [
+    {
+      "id": "V-01", "titre": "Absence d'en-tetes de securite HTTP critiques", "score": "5.3", "niveau": "MOYENNE",
+      "actif": "www.aptitudes.net", "cwe": "CWE-693", "vecteur": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N", "statut": "Ouverte",
+      "description": "Les reponses HTTP de www.aptitudes.net ne positionnent aucun des en-tetes de securite recommandes. L'application est ainsi exposee au clickjacking, au sniffing de type MIME et a l'absence de politique de securisation du contenu.",
+      "preuves": [
+        "En-tetes absents : X-Frame-Options, X-Content-Type-Options, Content-Security-Policy, Strict-Transport-Security, Referrer-Policy, X-XSS-Protection.",
+        "Absence confirmee sur toutes les reponses, y compris les pages d'erreur Express.",
+        "A l'inverse, portal et share positionnent correctement ces en-tetes."
+      ],
+      "impact": "Un attaquant peut tenter des attaques de clickjacking (iframe) ou exploiter l'absence de HSTS pour un downgrade. L'absence de CSP facilite l'exploitation d'eventuelles failles d'injection cote client.",
+      "recommandation": "Ajouter X-Frame-Options: DENY, X-Content-Type-Options: nosniff, une Content-Security-Policy restrictive, Strict-Transport-Security (max-age=31536000; includeSubDomains; preload), Referrer-Policy: strict-origin-when-cross-origin, sur toutes les reponses y compris les pages d'erreur."
+    },
+    {
+      "id": "V-02", "titre": "Suites de chiffrement TLS sans forward secrecy (portal)", "score": "5.3", "niveau": "MOYENNE",
+      "actif": "portal.aptitudes.net", "cwe": "CWE-326", "vecteur": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N", "statut": "Ouverte",
+      "description": "Le service portal accepte en TLS 1.2 des suites de chiffrement a cle RSA statique, qui ne fournissent pas de confidentialite persistante (forward secrecy). La compromission future de la cle privee permettrait de dechiffrer les echanges passes.",
+      "preuves": [
+        "Suites statiques acceptees : AES128-GCM-SHA256, AES256-GCM-SHA384, AES128-SHA, AES256-SHA.",
+        "Les suites ECDHE (avec forward secrecy) sont egalement disponibles mais non imposees.",
+        "Certificat Let's Encrypt valide (CN=workspace.veone.net, SAN incluant portal.aptitudes.net)."
+      ],
+      "impact": "Un acteur capable d'enregistrer le trafic chiffre et d'obtenir ulterieurement la cle privee pourrait dechiffrer retroactivement les communications.",
+      "recommandation": "Configurer le serveur pour n'accepter en TLS 1.2 que les suites ECDHE. Retirer AES128-GCM-SHA256, AES256-GCM-SHA384, AES128-SHA et AES256-SHA."
+    },
+    {
+      "id": "V-03", "titre": "Suites de chiffrement TLS sans forward secrecy (share)", "score": "5.3", "niveau": "MOYENNE",
+      "actif": "share.aptitudes.net", "cwe": "CWE-326", "vecteur": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N", "statut": "Ouverte",
+      "description": "Le service share accepte un grand nombre de suites TLS 1.2 a cle RSA statique (20 suites identifiees), sans forward secrecy.",
+      "preuves": [
+        "20 suites statiques RSA acceptees en TLS 1.2, en plus des 12 suites ECDHE.",
+        "Presence de suites CCM8 a blocs de 64 bits (AES256-CCM8, AES128-CCM8) - Sweet32 theorique.",
+        "Certificat wildcard *.aptitudes.net (GoGetSSL)."
+      ],
+      "impact": "Meme risque de dechiffrement retroactif que V-02, avec une surface plus large du fait du nombre de suites statiques.",
+      "recommandation": "Restreindre la configuration nginx aux seules suites ECDHE en TLS 1.2 et retirer les 20 suites statiques ainsi que les suites CCM8 a blocs de 64 bits."
+    },
+    {
+      "id": "V-04", "titre": "Desaccord de certificat SNI sur le portail", "score": "4.3", "niveau": "MOYENNE",
+      "actif": "portal.aptitudes.net", "cwe": "CWE-295", "vecteur": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N", "statut": "Ouverte",
+      "description": "Lorsqu'une connexion est etablie sans indication SNI, le reverse proxy Traefik presente son certificat auto-signe par defaut (TRAEFIK DEFAULT CERT) au lieu du certificat Let's Encrypt valide pour portal.aptitudes.net.",
+      "preuves": [
+        "Avec SNI : certificat valide CN=workspace.veone.net.",
+        "Sans SNI (par IP) : certificat Traefik auto-signe par defaut.",
+        "Comportement confirme via openssl s_client avec et sans -servername."
+      ],
+      "impact": "Peut faciliter des erreurs de configuration cote client et reduit la lisibilite de la chaine de confiance. Impact confidentialite limite.",
+      "recommandation": "Definir le certificat Let's Encrypt valide comme certificat par defaut du proxy, ou imposer l'usage du SNI pour toutes les connexions."
+    },
+    {
+      "id": "V-05", "titre": "Serveur web obsolete et page de statut exposee", "score": "5.3", "niveau": "MOYENNE",
+      "actif": "share.aptitudes.net", "cwe": "CWE-1104", "vecteur": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N", "statut": "Ouverte",
+      "description": "Le serveur share expose une version nginx (1.29.0) divulguee dans l'en-tete Server, et rend la page /server-status accessible publiquement, ce qui divulgue des informations sur l'etat du serveur.",
+      "preuves": [
+        "En-tete Server: nginx/1.29.0 (version divulguee).",
+        "GET /server-status renvoie 200 OK publiquement.",
+        "Fichiers sensibles (.git, .env, .htaccess, .ssh) correctement proteges (403)."
+      ],
+      "impact": "La divulgation de version facilite le ciblage de vulnerabilites connues ; la page de statut peut reveler des informations operationnelles utiles a un attaquant.",
+      "recommandation": "Mettre a jour nginx vers une version supportee, masquer l'en-tete de version (server_tokens off) et restreindre /server-status par IP ou authentification."
+    },
+    {
+      "id": "V-06", "titre": "Divulgation d'informations techniques (www)", "score": "3.7", "niveau": "FAIBLE",
+      "actif": "www.aptitudes.net", "cwe": "CWE-200", "vecteur": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N", "statut": "Ouverte",
+      "description": "www.aptitudes.net divulgue la technologie serveur via l'en-tete X-Powered-By: Express et renvoie des messages d'erreur 404 verbeux reprenant le chemin demande.",
+      "preuves": [
+        "En-tete X-Powered-By: Express present sur les reponses.",
+        "Erreur 404 renvoyant 'Cannot GET /chemin-demande' dans le corps.",
+        "Methodes HTTP non supportees (PUT, DELETE, PATCH, OPTIONS) renvoient 404 au lieu de 405."
+      ],
+      "impact": "Facilite la reconnaissance par un attaquant (identification de la stack applicative). Impact direct faible.",
+      "recommandation": "Supprimer ou banaliser l'en-tete X-Powered-By, configurer des pages d'erreur generiques et renvoyer 405 avec un en-tete Allow pour les methodes non supportees."
+    }
+  ],
+  "risques": {
+    "lecture_matrice": "Lecture : aucun constat ne se situe en zone de risque eleve ou critique. Les ecarts releves relevent du durcissement et sont a traiter dans le cadre d'une amelioration continue.",
+    "scenario": "Aucune chaine d'exploitation n'a ete demontree. Le test etait non destructif et limite a la reconnaissance et au fingerprinting : ni injection, ni authentification faible, ni escalade n'ont ete identifiees sur le perimetre externe. Les constats concernent la configuration (en-tetes HTTP, suites TLS, version de serveur) et non une faille exploitable directement.",
+    "impacts_metier": [
+      ["Confidentialite des donnees", "Affaiblissement de la protection des echanges TLS (suites sans forward secrecy) ; absence d'en-tetes limitant les fuites cote client.", "V-02, V-03, V-01"],
+      ["Integrite des systemes", "Aucun vecteur d'alteration identifie. Risque residuel lie au durcissement incomplet.", "V-01"],
+      ["Disponibilite des services", "Aucun impact de disponibilite identifie sur le perimetre externe.", "-"],
+      ["Conformite & reputation", "Ecarts de durcissement (en-tetes, TLS, version serveur) susceptibles d'etre releves lors d'un audit de conformite.", "V-01, V-03, V-05"],
+      ["Exposition technique", "Divulgation d'informations techniques (version serveur, stack applicative, page de statut) facilitant la reconnaissance.", "V-05, V-06"]
+    ],
+    "residuel_1": "Le niveau de risque global du perimetre externe teste est evalue a MODERE. Aucune vulnerabilite critique ni chaine d'exploitation directe n'a ete identifiee ; les ecarts releves relevent du durcissement (en-tetes HTTP, configuration TLS, mise a jour serveur).",
+    "residuel_2": "L'application des recommandations de severite moyenne (chapitre 08) ramenerait le risque residuel a un niveau FAIBLE, sous reserve d'une contre-verification.",
+    "attention_direction": "Aucune action d'urgence n'est requise. Aptitude Services recommande de planifier les mesures de durcissement sous 30 a 60 jours, puis une contre-verification ciblee des points corriges."
+  },
+  "remediation_p1": [
+    "Deployer les six en-tetes de securite HTTP manquants sur www.aptitudes.net (V-01).",
+    "Durcir la configuration TLS de portal et share : n'accepter que les suites ECDHE (V-02, V-03).",
+    "Mettre a jour nginx et restreindre l'acces a /server-status sur share (V-05).",
+    "Corriger le certificat par defaut du proxy portal (V-04)."
+  ],
+  "remediation_p2": [
+    "Masquer les informations techniques et normaliser les reponses d'erreur sur www (V-06)."
+  ],
+  "suivi": [
+    ["Deployer les en-tetes de securite HTTP (V-01)", "V-01", "[Equipe web]", "[JJ/MM]", "Faible", "A faire"],
+    ["Durcir la configuration TLS (V-02, V-03)", "V-02, V-03", "[Equipe infra]", "[JJ/MM]", "Faible", "A faire"],
+    ["Mettre a jour nginx et restreindre /server-status (V-05)", "V-05", "[Equipe infra]", "[JJ/MM]", "Faible", "A faire"],
+    ["Corriger le certificat par defaut du proxy (V-04)", "V-04", "[Equipe infra]", "[JJ/MM]", "Faible", "A faire"],
+    ["Masquer les informations techniques sur www (V-06)", "V-06", "[Equipe web]", "[JJ/MM]", "Faible", "A faire"]
+  ],
+  "remediation": [
+    ["MOYENNE", "Deployer les six en-tetes de securite HTTP manquants sur www.aptitudes.net (V-01).", "Sous 30 jours"],
+    ["MOYENNE", "Durcir la configuration TLS de portal et share : n'accepter que les suites ECDHE (V-02, V-03).", "Sous 30 jours"],
+    ["MOYENNE", "Mettre a jour nginx et restreindre /server-status sur share (V-05).", "Sous 30 jours"],
+    ["MOYENNE", "Corriger le certificat par defaut du proxy portal (V-04).", "Sous 60 jours"],
+    ["FAIBLE", "Masquer les informations techniques et normaliser les reponses d'erreur sur www (V-06).", "Sous 90 jours"]
+  ],
+  "conclusion": "Le test d'intrusion externe non destructif sur aptitudes.net n'a revele aucune vulnerabilite critique permettant une compromission directe. La surface d'attaque est limitee et bien segmentee. Les ameliorations prioritaires concernent le durcissement HTTP de www, la configuration TLS de portal et share, et la mise a jour du serveur web de share. La mise en oeuvre des recommandations de severite moyenne est recommandee sous 30 a 60 jours."
+}

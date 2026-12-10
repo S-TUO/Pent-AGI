@@ -1,6 +1,6 @@
 {
-    "name": "PentAGI",
-    "short_name": "PentAGI",
+    "name": "Pentest-APT",
+    "short_name": "Pentest-APT",
     "icons": [
         {
             "src": "/favicon/web-app-manifest-192x192.png",

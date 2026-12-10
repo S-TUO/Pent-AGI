@@ -1,0 +1,101 @@
+# NVIDIA NIM (https://integrate.api.nvidia.com/v1) through the custom provider.
+#
+# nvidia/nemotron-3.5-super-vl-120b-a12b is used for every agent: on this free
+# endpoint it answers in ~2s and stays responsive on large contexts, while
+# mistralai/mistral-large-4-1t-a52b hangs past 180s once the chain grows, which
+# froze flow #2 in an EOF retry loop. All agents share one model to keep every
+# call on the fast path.
+#
+# Mounted at /opt/pentagi/conf/custom.provider.yml by docker-compose.override.yml.
+
+simple:
+  model: nvidia/nemotron-3.5-super-vl-120b-a12b
+  temperature: 0.3
+  top_p: 0.9
+  n: 1
+  max_tokens: 8192
+
+simple_json:
+  model: nvidia/nemotron-3.5-super-vl-120b-a12b
+  temperature: 0.3
+  top_p: 0.9
+  n: 1
+  max_tokens: 4096
+  json: true
+
+primary_agent:
+  model: nvidia/nemotron-3.5-super-vl-120b-a12b
+  temperature: 0.7
+  top_p: 0.95
+  n: 1
+  max_tokens: 16384
+
+assistant:
+  model: nvidia/nemotron-3.5-super-vl-120b-a12b
+  temperature: 0.7
+  top_p: 0.95
+  n: 1
+  max_tokens: 16384
+
+generator:
+  model: nvidia/nemotron-3.5-super-vl-120b-a12b
+  temperature: 0.7
+  top_p: 0.95
+  n: 1
+  max_tokens: 16384
+
+refiner:
+  model: nvidia/nemotron-3.5-super-vl-120b-a12b
+  temperature: 0.7
+  top_p: 0.95
+  n: 1
+  max_tokens: 16384
+
+adviser:
+  model: nvidia/nemotron-3.5-super-vl-120b-a12b
+  temperature: 0.7
+  top_p: 0.95
+  n: 1
+  max_tokens: 16384
+
+reflector:
+  model: nvidia/nemotron-3.5-super-vl-120b-a12b
+  temperature: 0.5
+  top_p: 0.9
+  n: 1
+  max_tokens: 8192
+
+searcher:
+  model: nvidia/nemotron-3.5-super-vl-120b-a12b
+  temperature: 0.5
+  top_p: 0.9
+  n: 1
+  max_tokens: 8192
+
+enricher:
+  model: nvidia/nemotron-3.5-super-vl-120b-a12b
+  temperature: 0.5
+  top_p: 0.9
+  n: 1
+  max_tokens: 8192
+
+coder:
+  model: nvidia/nemotron-3.5-super-vl-120b-a12b
+  temperature: 0.4
+  top_p: 0.9
+  n: 1
+  max_tokens: 16384
+
+installer:
+  model: nvidia/nemotron-3.5-super-vl-120b-a12b
+  temperature: 0.4
+  top_p: 0.9
+  n: 1
+  max_tokens: 8192
+
+pentester:
+  model: nvidia/nemotron-3.5-super-vl-120b-a12b
+  temperature: 0.7
+  top_p: 0.95
+  n: 1
+  max_tokens: 16384

@@ -237,8 +237,7 @@ export function VersionPanel({ icon, title }: VersionPanelProps) {
                         )}
                     </div>
                     <div className="grid flex-1 text-left leading-tight">
-                        <span className="truncate font-semibold">{title}</span>{' '}
-                        <span className="truncate text-xs">{presentation.label}</span>
+                        <span className="truncate font-semibold">{title}</span>
                     </div>
                     {hasUpdate && (
                         <Indicator
@@ -305,7 +304,7 @@ function VersionDetails({
             <DropdownMenuLabel className="p-0 font-normal">
                 <div className="flex items-start justify-between gap-2 px-1 py-1.5">
                     <div className="min-w-0">
-                        <div className="truncate font-semibold">PentAGI {presentation.label}</div>
+                        <div className="truncate font-semibold">Pentest-APT {presentation.label}</div>
                         <div className="text-muted-foreground truncate font-mono text-xs">
                             build {versionInfo.build}
                         </div>

@@ -1,0 +1,24 @@
+# Local override, loaded automatically by `docker compose`: routes the custom
+# provider to the per-agent NVIDIA models in nvidia.provider.yml and the
+# embedder to the same NVIDIA endpoint. The key and URL still come from .env.
+#
+# nvidia/nemotron-3-embed-1b is the only NVIDIA embedding model that accepted
+# the plain OpenAI request PentAGI sends (the others want input_type). It
+# returns 2048 dimensions, which is fine here because langchain_pg_embedding
+# uses an untyped vector column with no ANN index. Changing the model later
+# makes stored vectors incomparable: flush them with cmd/etester.
+services:
+  pentagi:
+    # Built from this checkout so the Aptitudes branding in frontend/ ships.
+    build: .
+    image: local/pentagi:latest
+    environment:
+      - LLM_SERVER_MODEL=nvidia/nemotron-3.5-super-vl-120b-a12b
+      - LLM_SERVER_CONFIG_PATH=/opt/pentagi/conf/custom.provider.yml
+      - EMBEDDING_PROVIDER=openai
+      - EMBEDDING_URL=https://integrate.api.nvidia.com/v1
+      - EMBEDDING_KEY=${LLM_SERVER_KEY}
+      - EMBEDDING_MODEL=nvidia/nemotron-3-embed-1b
+      - EMBEDDING_BATCH_SIZE=32
+    volumes:
+      - ./nvidia.provider.yml:/opt/pentagi/conf/custom.provider.yml
