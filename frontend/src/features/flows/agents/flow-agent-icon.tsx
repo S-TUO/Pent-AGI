@@ -17,6 +17,7 @@ import {
     Skull,
     Wrench,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { AgentType } from '@/graphql/types';
@@ -46,9 +47,27 @@ const icons: Record<AgentType, LucideIcon> = {
     [AgentType.Summarizer]: Sigma,
     [AgentType.ToolCallFixer]: Wrench,
 };
+const labelKeys: Record<AgentType, string> = {
+    [AgentType.Adviser]: 'flows.agentTypes.adviser',
+    [AgentType.Assistant]: 'flows.agentTypes.assistant',
+    [AgentType.Coder]: 'flows.agentTypes.coder',
+    [AgentType.Enricher]: 'flows.agentTypes.enricher',
+    [AgentType.Generator]: 'flows.agentTypes.generator',
+    [AgentType.Installer]: 'flows.agentTypes.installer',
+    [AgentType.Memorist]: 'flows.agentTypes.memorist',
+    [AgentType.Pentester]: 'flows.agentTypes.pentester',
+    [AgentType.PrimaryAgent]: 'flows.agentTypes.primaryAgent',
+    [AgentType.Refiner]: 'flows.agentTypes.refiner',
+    [AgentType.Reflector]: 'flows.agentTypes.reflector',
+    [AgentType.Reporter]: 'flows.agentTypes.reporter',
+    [AgentType.Searcher]: 'flows.agentTypes.searcher',
+    [AgentType.Summarizer]: 'flows.agentTypes.summarizer',
+    [AgentType.ToolCallFixer]: 'flows.agentTypes.toolCallFixer',
+};
 const defaultIcon = HelpCircle;
 
 function FlowAgentIcon({ className, type, tooltip = type }: FlowAgentIconProps) {
+    const { t } = useTranslation();
     const Icon = type ? icons[type] || defaultIcon : defaultIcon;
     const iconElement = <Icon className={cn('size-3 shrink-0', className)} />;
 
@@ -59,7 +78,9 @@ function FlowAgentIcon({ className, type, tooltip = type }: FlowAgentIconProps) 
     return (
         <Tooltip>
             <TooltipTrigger asChild>{iconElement}</TooltipTrigger>
-            <TooltipContent>{formatName(tooltip)}</TooltipContent>
+            <TooltipContent>
+                {tooltip in labelKeys ? t(labelKeys[tooltip as AgentType]) : formatName(tooltip)}
+            </TooltipContent>
         </Tooltip>
     );
 }

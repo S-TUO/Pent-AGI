@@ -3,8 +3,8 @@ import { toast } from 'sonner';
 
 import type { FileNode } from '@/components/shared/file-manager';
 
-import { pluralizeItems } from '@/components/shared/file-manager';
 import { api, getApiErrorMessage } from '@/lib/axios';
+import i18n from '@/lib/i18n';
 
 import { RESOURCES_API_PATH } from './resources-constants';
 import { buildPathsQuery } from './resources-utils';
@@ -64,16 +64,20 @@ export function useResourcesDelete({ onAfterDelete }: UseResourcesDeleteParams =
 
                 if (filesToDelete.length === 1) {
                     const [single] = filesToDelete;
-                    toast.success(single?.isDir ? 'Directory deleted' : 'Resource deleted');
+                    toast.success(
+                        i18n.t(
+                            single?.isDir ? 'resources.toasts.directoryDeleted' : 'resources.toasts.resourceDeleted',
+                        ),
+                    );
                 } else {
-                    toast.success(`${filesToDelete.length} ${pluralizeItems(filesToDelete.length)} deleted`);
+                    toast.success(i18n.t('resources.toasts.itemsDeleted', { count: filesToDelete.length }));
                 }
 
                 onAfterDelete?.();
             } catch (error) {
-                const description = getApiErrorMessage(error, 'Failed to delete resource');
+                const description = getApiErrorMessage(error, i18n.t('resources.toasts.deleteError'));
 
-                toast.error('Delete failed', { description });
+                toast.error(i18n.t('resources.toasts.deleteFailed'), { description });
             }
         },
         [onAfterDelete],

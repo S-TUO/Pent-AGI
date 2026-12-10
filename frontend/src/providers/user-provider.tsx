@@ -10,6 +10,7 @@ import type { User } from '@/models/user';
 
 import { restartSocket } from '@/lib/apollo';
 import { api, getApiErrorCode } from '@/lib/axios';
+import i18n from '@/lib/i18n';
 import { Log } from '@/lib/log';
 import { routes } from '@/lib/routes';
 import { getReturnUrlParam } from '@/lib/utils/auth';
@@ -44,8 +45,6 @@ interface UserContextType {
 const UserContext = createContext<undefined | UserContextType>(undefined);
 
 export const AUTH_STORAGE_KEY = 'auth';
-
-export const LOGIN_LOCKED_MESSAGE = 'Too many login attempts. Wait a few minutes and try again.';
 
 const userIdOf = (info: AuthInfo | null) => (info?.type === 'user' ? info.user?.id : undefined);
 
@@ -185,9 +184,9 @@ export function UserProvider({ children }: { children: ReactNode }) {
 
             try {
                 await api.post('/auth/logout');
-                toast.success('Successfully logged out');
+                toast.success(i18n.t('notifications.auth.loggedOut'));
             } catch {
-                toast.error('Logout failed, but clearing local session');
+                toast.error(i18n.t('notifications.auth.logoutFailed'));
             } finally {
                 clearAuth();
                 window.location.href = `${routes.login()}${finalReturnUrl}`;
@@ -202,7 +201,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
                 const loginResponse = await api.post<unknown>('/auth/login', credentials);
 
                 if (loginResponse?.status !== 'success') {
-                    const errorMessage = 'Invalid login or password';
+                    const errorMessage = i18n.t('notifications.auth.invalidCredentials');
                     toast.error(errorMessage);
 
                     return { error: errorMessage, success: false };
@@ -212,7 +211,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
                 const infoResponse = await api.get<AuthInfo>('/info');
 
                 if (infoResponse?.status !== 'success' || !infoResponse.data) {
-                    const errorMessage = 'Failed to load user information';
+                    const errorMessage = i18n.t('notifications.auth.loadUserFailed');
                     toast.error(errorMessage);
 
                     return { error: errorMessage, success: false };
@@ -221,7 +220,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
                 setAuth(infoResponse.data);
 
                 if (infoResponse.data.user?.type === 'local' && infoResponse.data.user.password_change_required) {
-                    toast.warning('Password change required');
+                    toast.warning(i18n.t('notifications.auth.passwordChangeRequired'));
 
                     return { passwordChangeRequired: true, success: true };
                 }
@@ -230,8 +229,8 @@ export function UserProvider({ children }: { children: ReactNode }) {
             } catch (error) {
                 const errorMessage =
                     getApiErrorCode(error) === 'Auth.TooManyAttempts'
-                        ? LOGIN_LOCKED_MESSAGE
-                        : 'Login failed. Please try again.';
+                        ? i18n.t('notifications.auth.loginLocked')
+                        : i18n.t('notifications.auth.loginFailed');
                 toast.error(errorMessage);
 
                 return { error: errorMessage, success: false };
@@ -255,7 +254,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
             );
 
             if (!popup) {
-                const errorMessage = 'Popup blocked. Please allow popups for this site.';
+                const errorMessage = i18n.t('notifications.auth.popupBlocked');
                 toast.error(errorMessage);
 
                 return {
@@ -275,7 +274,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
                         clearInterval(popupCheck);
                         clearTimeout(timeoutId);
                         window.removeEventListener('message', messageHandler);
-                        const errorMessage = 'Authentication cancelled';
+                        const errorMessage = i18n.t('notifications.auth.authCancelled');
                         toast.info(errorMessage);
                         resolve({
                             error: errorMessage,
@@ -294,7 +293,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
                             popup.close();
                         }
 
-                        const errorMessage = 'Authentication timeout';
+                        const errorMessage = i18n.t('notifications.auth.authTimeout');
                         toast.error(errorMessage);
                         resolve({
                             error: errorMessage,
@@ -340,7 +339,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
                     }
 
                     cleanup();
-                    const errorMessage = event.data.error || 'Authentication failed';
+                    const errorMessage = event.data.error || i18n.t('notifications.auth.authFailed');
                     toast.error(errorMessage);
                     resolve({
                         error: errorMessage,
@@ -377,7 +376,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
                     setAuth(info.data);
                 } else {
                     clearAuth();
-                    toast.error('Session expired. Please login again.');
+                    toast.error(i18n.t('notifications.auth.sessionExpired'));
                     navigate(routes.login(`${location.pathname}${location.search}`));
                 }
             } catch {

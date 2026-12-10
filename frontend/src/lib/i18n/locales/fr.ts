@@ -1,10 +1,37 @@
 import type { Translation } from './en';
 
+import { dashboard } from './fr/dashboard';
+import { flows } from './fr/flows';
+import { knowledges } from './fr/knowledges';
+import { layout } from './fr/layout';
+import { notifications } from './fr/notifications';
+import { resources } from './fr/resources';
+import { settings } from './fr/settings';
+import { shared } from './fr/shared';
+import { templates } from './fr/templates';
+import { ui } from './fr/ui';
+
 export const fr: Translation = {
     auth: {
         authFailed: "Échec de l'authentification",
         continueWithGithub: 'Continuer avec GitHub',
         continueWithGoogle: 'Continuer avec Google',
+        currentPassword: 'Mot de passe actuel',
+        currentPasswordIncorrect: 'Le mot de passe actuel est incorrect',
+        currentPasswordRequired: 'Le mot de passe actuel est obligatoire',
+        emailChange: {
+            emailAlreadyExists: 'Cette adresse e-mail est déjà utilisée',
+            emailInvalid: 'Adresse e-mail invalide',
+            emailRequired: "L'e-mail est obligatoire",
+            emailTooLong: "L'e-mail ne doit pas dépasser 50 caractères",
+            enterNewEmail: 'Saisissez votre nouvelle adresse e-mail',
+            failed: "Impossible de mettre à jour l'e-mail",
+            invalidNewEmail: 'Le nouvel e-mail ne respecte pas les exigences',
+            newEmail: 'Nouvel e-mail',
+            submit: "Mettre à jour l'e-mail",
+            success: 'E-mail mis à jour avec succès',
+        },
+        enterCurrentPassword: 'Saisissez votre mot de passe actuel',
         enterEmail: 'Saisissez votre e-mail',
         enterPassword: 'Saisissez votre mot de passe',
         invalidCredentials: 'Identifiant ou mot de passe invalide',
@@ -12,20 +39,79 @@ export const fr: Translation = {
         login: 'Identifiant',
         loginRequired: "L'identifiant est obligatoire",
         mustChangePassword: 'Vous devez changer votre mot de passe avant de continuer.',
+        nameChange: {
+            displayName: "Nom d'affichage",
+            enterName: "Saisissez votre nom d'affichage",
+            failed: 'Impossible de mettre à jour le nom',
+            invalidName: 'Le nouveau nom ne respecte pas les exigences',
+            nameRequired: 'Le nom est obligatoire',
+            nameTooLong: 'Le nom ne doit pas dépasser 70 caractères',
+            submit: 'Mettre à jour le nom',
+            success: 'Nom mis à jour avec succès',
+        },
+        oauth: {
+            complete: 'Authentification terminée, fermeture de la fenêtre...',
+            inProgress: 'Authentification en cours...',
+            openedDirectly: "Fenêtre d'authentification ouverte directement. Redirection vers la page de connexion...",
+            parentError: 'Erreur de communication avec la fenêtre parente. Fermeture dans quelques secondes...',
+        },
         or: 'ou',
         password: 'Mot de passe',
+        passwordChange: {
+            confirmNewPassword: 'Confirmer le nouveau mot de passe',
+            confirmPlaceholder: 'Confirmez votre nouveau mot de passe',
+            confirmRequired: 'Confirmez votre mot de passe',
+            enterNewPassword: 'Saisissez votre nouveau mot de passe',
+            failed: 'Impossible de changer le mot de passe',
+            hint: 'Au moins 16 caractères, ou au moins 8 avec un chiffre, une minuscule, une majuscule et un caractère spécial (!@#$&*)',
+            invalidNewPassword: 'Le nouveau mot de passe ne respecte pas les exigences',
+            invalidPassword: 'La validation du mot de passe a échoué',
+            mismatch: 'Les mots de passe ne correspondent pas',
+            mustDiffer: "Le nouveau mot de passe doit être différent de l'actuel",
+            newPassword: 'Nouveau mot de passe',
+            policy: 'Le mot de passe doit comporter plus de 15 caractères, ou au moins 8 caractères avec un chiffre, une minuscule, une majuscule et un caractère spécial (!@#$&*)',
+            skip: 'Ignorer pour le moment',
+            success: 'Mot de passe modifié avec succès',
+            tooLong: 'Le mot de passe ne doit pas dépasser 72 caractères',
+            tooShort: 'Le mot de passe doit comporter au moins 8 caractères',
+        },
         passwordRequired: 'Le mot de passe est obligatoire',
         signIn: 'Se connecter',
         updatePassword: 'Mettre à jour le mot de passe',
+        userNotFound: 'Utilisateur introuvable',
     },
     common: {
+        actions: 'Actions',
+        back: 'Retour',
+        cancel: 'Annuler',
+        close: 'Fermer',
+        confirm: 'Confirmer',
+        copy: 'Copier',
+        create: 'Créer',
+        delete: 'Supprimer',
+        download: 'Télécharger',
+        edit: 'Modifier',
         language: 'Langue',
         logOut: 'Se déconnecter',
+        name: 'Nom',
+        no: 'Non',
         profile: 'Profil',
+        refresh: 'Actualiser',
+        rename: 'Renommer',
+        retry: 'Réessayer',
+        save: 'Enregistrer',
+        search: 'Rechercher',
         settings: 'Paramètres',
+        status: 'Statut',
         theme: 'Thème',
         uploadFile: 'Téléverser un fichier',
+        yes: 'Oui',
     },
+    dashboard,
+    flows,
+    knowledges,
+    layout,
+    notifications,
     report: {
         copied: 'Rapport copié dans le presse-papiers',
         copyFailed: 'Impossible de copier le rapport dans le presse-papiers',
@@ -41,4 +127,9 @@ export const fr: Translation = {
         title: 'Rapport',
         wordFailed: 'Échec de la génération du rapport Word',
     },
+    resources,
+    settings,
+    shared,
+    templates,
+    ui,
 };

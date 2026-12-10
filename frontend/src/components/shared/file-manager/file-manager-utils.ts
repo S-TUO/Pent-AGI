@@ -13,7 +13,9 @@ import {
     isToday,
     isValid,
 } from 'date-fns';
-import { enUS } from 'date-fns/locale';
+
+import i18n from '@/lib/i18n';
+import { getDateLocale } from '@/lib/utils/format';
 
 import type {
     FileManagerInternalNode,
@@ -64,30 +66,30 @@ export const formatModifiedRelative = (modifiedAt?: Date | string): string => {
     const years = differenceInYears(now, date);
 
     if (seconds < 60 || !minutes) {
-        return 'just now';
+        return i18n.t('shared.fileManager.modified.justNow');
     }
 
     if (minutes < 60 || !hours) {
-        return `${minutes}m ago`;
+        return i18n.t('shared.fileManager.modified.minutesAgo', { value: minutes });
     }
 
     if (hours < 24 || !days) {
-        return `${hours}h ago`;
+        return i18n.t('shared.fileManager.modified.hoursAgo', { value: hours });
     }
 
     if (days < 7 || !weeks) {
-        return `${days}d ago`;
+        return i18n.t('shared.fileManager.modified.daysAgo', { value: days });
     }
 
     if (weeks < 4 || !months) {
-        return `${weeks}w ago`;
+        return i18n.t('shared.fileManager.modified.weeksAgo', { value: weeks });
     }
 
     if (months < 12 || !years) {
-        return `${months}mo ago`;
+        return i18n.t('shared.fileManager.modified.monthsAgo', { value: months });
     }
 
-    return `${years}y ago`;
+    return i18n.t('shared.fileManager.modified.yearsAgo', { count: years });
 };
 
 /**
@@ -100,9 +102,8 @@ export const formatModifiedRelative = (modifiedAt?: Date | string): string => {
  *   - same calendar year  → `d MMM, HH:mm` (e.g. `15 Apr, 14:32`)
  *   - any other year      → `d MMM yyyy, HH:mm` (e.g. `15 Apr 2024, 14:32`)
  *
- * Locale is forced to `en-US` so day/month tokens stay stable regardless of
- * the user's browser locale (matches the rest of the FileManager UI strings,
- * which are English-only by default).
+ * Month names follow the UI language, never the browser locale, like the rest
+ * of the FileManager strings.
  */
 export const formatModifiedAbsolute = (modifiedAt?: Date | string): string => {
     if (!modifiedAt) {
@@ -120,10 +121,10 @@ export const formatModifiedAbsolute = (modifiedAt?: Date | string): string => {
     }
 
     if (isThisYear(date)) {
-        return format(date, 'd MMM, HH:mm', { locale: enUS });
+        return format(date, 'd MMM, HH:mm', { locale: getDateLocale() });
     }
 
-    return format(date, 'd MMM yyyy, HH:mm', { locale: enUS });
+    return format(date, 'd MMM yyyy, HH:mm', { locale: getDateLocale() });
 };
 
 /** Strip trailing slashes from a `pathPrefix`. Empty / `'/'` collapse to `''`. */

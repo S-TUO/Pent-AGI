@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { formatDistance } from 'date-fns';
 import { ChevronsUpDown, CircleArrowDown, CircleCheck, CircleQuestionMark, ExternalLink } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import type { VersionInfoFragmentFragment } from '@/graphql/types';
 
@@ -19,13 +20,12 @@ import { SidebarMenuButton } from '@/components/ui/sidebar';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { UpdateState } from '@/graphql/types';
+import i18n from '@/lib/i18n';
 import { cn } from '@/lib/utils';
+import { getDateLocale } from '@/lib/utils/format';
 import { useVersionInfo } from '@/providers/version-info-provider';
 
 export const PENTAGI_RELEASES_URL = 'https://github.com/vxcontrol/pentagi/releases';
-
-export const UPDATE_INSTRUCTION =
-    'Run the installer tool on the host where PentAGI is deployed and choose Maintenance → Update PentAGI.';
 
 export interface VersionFact {
     isAccented?: boolean;
@@ -65,13 +65,16 @@ export function describeTiming(info: VersionInfoFragmentFragment, now: Date = ne
     const facts: VersionFact[] = [];
 
     if (info.checkedAt) {
-        facts.push({ label: 'Checked', value: formatDistance(new Date(info.checkedAt), now, { addSuffix: true }) });
+        facts.push({
+            label: i18n.t('shared.versionPanel.checked'),
+            value: formatDistance(new Date(info.checkedAt), now, { addSuffix: true, locale: getDateLocale() }),
+        });
     }
 
     if (info.failedAt) {
         facts.push({
-            label: 'Last check failed',
-            value: formatDistance(new Date(info.failedAt), now, { addSuffix: true }),
+            label: i18n.t('shared.versionPanel.lastCheckFailed'),
+            value: formatDistance(new Date(info.failedAt), now, { addSuffix: true, locale: getDateLocale() }),
         });
     }
 
@@ -88,36 +91,36 @@ export function describeVersion(info: VersionInfoFragmentFragment): VersionPrese
         case UpdateState.Disabled:
             return {
                 ...base,
-                detail: 'Automatic update checks are switched off in the server configuration.',
-                headline: 'Update checks are disabled',
+                detail: i18n.t('shared.versionPanel.states.disabled.detail'),
+                headline: i18n.t('shared.versionPanel.states.disabled.headline'),
                 indicator: 'question',
-                tooltip: 'Update checks are disabled in the server configuration.',
+                tooltip: i18n.t('shared.versionPanel.states.disabled.tooltip'),
             };
         case UpdateState.Pending:
             return {
                 ...base,
-                detail: 'The first update check has not completed yet. It runs shortly after the server starts.',
-                headline: 'Checking for updates',
+                detail: i18n.t('shared.versionPanel.states.pending.detail'),
+                headline: i18n.t('shared.versionPanel.states.pending.headline'),
                 indicator: 'question',
-                tooltip: 'Checking for updates…',
+                tooltip: i18n.t('shared.versionPanel.states.pending.tooltip'),
             };
         case UpdateState.Unreachable:
             return {
                 ...base,
-                detail: 'The update service could not be reached, so it is unknown whether a newer version exists.',
-                headline: 'Update status unknown',
+                detail: i18n.t('shared.versionPanel.states.unreachable.detail'),
+                headline: i18n.t('shared.versionPanel.states.unreachable.headline'),
                 indicator: 'question',
-                tooltip: 'Update status unknown: the update service could not be reached.',
+                tooltip: i18n.t('shared.versionPanel.states.unreachable.tooltip'),
             };
         case UpdateState.UpdateAvailable:
             if (latest) {
                 return {
                     ...base,
-                    action: UPDATE_INSTRUCTION,
-                    detail: 'Update to get the latest fixes and features.',
-                    headline: `New version ${latest} is available`,
+                    action: i18n.t('shared.versionPanel.updateInstruction'),
+                    detail: i18n.t('shared.versionPanel.states.updateAvailable.detail'),
+                    headline: i18n.t('shared.versionPanel.states.updateAvailable.headline', { version: latest }),
                     indicator: 'update',
-                    tooltip: `New version ${latest} is available. Run the installer tool to update.`,
+                    tooltip: i18n.t('shared.versionPanel.states.updateAvailable.tooltip', { version: latest }),
                 };
             }
 
@@ -125,10 +128,10 @@ export function describeVersion(info: VersionInfoFragmentFragment): VersionPrese
         case UpdateState.UpToDate:
             return {
                 ...base,
-                detail: `${label} is the newest version on the ${info.strategy} channel.`,
-                headline: 'PentAGI is up to date',
+                detail: i18n.t('shared.versionPanel.states.upToDate.detail', { channel: info.strategy, label }),
+                headline: i18n.t('shared.versionPanel.states.upToDate.headline'),
                 indicator: 'none',
-                tooltip: `PentAGI ${label} is up to date.`,
+                tooltip: i18n.t('shared.versionPanel.states.upToDate.tooltip', { label }),
             };
         case UpdateState.Unknown:
         default:
@@ -165,14 +168,14 @@ export function splitVersion(current: string): { revision: null | string; versio
 }
 
 function describeUnknown(base: Pick<VersionPresentation, 'action' | 'label' | 'latest'>) {
-    const newest = base.latest ? ` The newest published version is ${base.latest}.` : '';
-
     return {
         ...base,
-        detail: `The update service could not tell whether a newer version exists for this build.${newest}`,
-        headline: 'Update status unknown',
+        detail: base.latest
+            ? i18n.t('shared.versionPanel.states.unknown.detailWithNewest', { version: base.latest })
+            : i18n.t('shared.versionPanel.states.unknown.detail'),
+        headline: i18n.t('shared.versionPanel.states.unknown.headline'),
         indicator: 'question' as const,
-        tooltip: 'Update status unknown: the update service could not tell whether a newer version exists.',
+        tooltip: i18n.t('shared.versionPanel.states.unknown.tooltip'),
     };
 }
 
@@ -190,6 +193,8 @@ const indicatorIcons: Record<VersionIndicator, { className: string; icon: Lucide
 };
 
 export function VersionPanel({ icon, title }: VersionPanelProps) {
+    // Subscribes to language switches: describeVersion translates when it is called.
+    useTranslation();
     const { isLoading, versionInfo } = useVersionInfo();
 
     if (!versionInfo) {
@@ -288,11 +293,19 @@ function VersionDetails({
     presentation: VersionPresentation;
     versionInfo: VersionInfoFragmentFragment;
 }) {
+    const { t } = useTranslation();
     const { className: statusClass, icon: StatusIcon } = indicatorIcons[presentation.indicator];
     const facts: VersionFact[] = [
-        { isMono: true, label: 'Installed', value: presentation.label },
+        { isMono: true, label: t('shared.versionPanel.installed'), value: presentation.label },
         ...(presentation.indicator === 'update' && presentation.latest
-            ? [{ isAccented: true, isMono: true, label: 'Available', value: presentation.latest }]
+            ? [
+                  {
+                      isAccented: true,
+                      isMono: true,
+                      label: t('shared.versionPanel.available'),
+                      value: presentation.latest,
+                  },
+              ]
             : []),
         ...describeTiming(versionInfo),
     ];
@@ -306,14 +319,16 @@ function VersionDetails({
                     <div className="min-w-0">
                         <div className="truncate font-semibold">Pentest-APT {presentation.label}</div>
                         <div className="text-muted-foreground truncate font-mono text-xs">
-                            build {versionInfo.build}
+                            {t('shared.versionPanel.build', { build: versionInfo.build })}
                         </div>
                     </div>
                     {versionInfo.strategy && (
                         <Tooltip>
                             <TooltipTrigger asChild>
                                 <Badge
-                                    aria-label={`Update channel: ${versionInfo.strategy}`}
+                                    aria-label={t('shared.versionPanel.updateChannel', {
+                                        channel: versionInfo.strategy,
+                                    })}
                                     className="shrink-0 cursor-help capitalize"
                                     variant="secondary"
                                 >
@@ -321,8 +336,7 @@ function VersionDetails({
                                 </Badge>
                             </TooltipTrigger>
                             <TooltipContent className="max-w-64">
-                                Updates are offered from the {versionInfo.strategy} channel, and the installer pulls its
-                                images from the same one. UPDATE_STRATEGY on the host sets which channel that is.
+                                {t('shared.versionPanel.channelHint', { channel: versionInfo.strategy })}
                             </TooltipContent>
                         </Tooltip>
                     )}
@@ -364,9 +378,11 @@ function VersionDetails({
             <DropdownMenuSeparator />
 
             {releaseNotes && (
-                <ExternalLinkRow href={releaseNotes}>Release notes for {presentation.latest}</ExternalLinkRow>
+                <ExternalLinkRow href={releaseNotes}>
+                    {t('shared.versionPanel.releaseNotes', { version: presentation.latest })}
+                </ExternalLinkRow>
             )}
-            <ExternalLinkRow href={PENTAGI_RELEASES_URL}>All releases</ExternalLinkRow>
+            <ExternalLinkRow href={PENTAGI_RELEASES_URL}>{t('shared.versionPanel.allReleases')}</ExternalLinkRow>
         </>
     );
 }

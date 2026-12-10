@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useMatches } from 'react-router-dom';
 
 import { type ApolloTitleComponent, isApolloTitle } from '@/lib/route-titles/apollo-title';
@@ -34,6 +35,8 @@ const hasTitle = (handle: unknown): handle is { title: TitleResolver } => {
  * See https://react.dev/reference/react-dom/components/title.
  */
 export function DocumentTitle() {
+    // Subscribes to language switches: title resolvers translate when they are called.
+    useTranslation();
     const matches = useMatches();
     const match = matches.findLast((m) => hasTitle(m.handle));
 

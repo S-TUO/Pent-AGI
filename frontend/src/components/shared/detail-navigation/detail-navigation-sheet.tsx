@@ -1,5 +1,6 @@
 import { Search, X } from 'lucide-react';
 import { type ReactNode, startTransition, useCallback, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Badge } from '@/components/ui/badge';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group';
@@ -44,10 +45,11 @@ export function DetailNavigationSheet<T extends { id: string }>({
     controller,
     hasSearch = true,
     renderItem,
-    searchPlaceholder = 'Search…',
+    searchPlaceholder,
     sheetIcon,
     sheetTitle,
 }: DetailNavigationSheetProps<T>) {
+    const { t } = useTranslation();
     const {
         clearSearchQuery,
         currentId,
@@ -72,6 +74,7 @@ export function DetailNavigationSheet<T extends { id: string }>({
 
     const [localQuery, setLocalQuery] = useState(searchQuery);
 
+    const resolvedSearchPlaceholder = searchPlaceholder ?? t('shared.detailNavigation.searchPlaceholder');
     const hasEntries = items.length > 0;
     const trimmedQuery = localQuery.trim();
     const hasClearButton = hasSearch && trimmedQuery.length > 0;
@@ -396,11 +399,11 @@ export function DetailNavigationSheet<T extends { id: string }>({
                                 />
                             </InputGroupAddon>
                             <InputGroupInput
-                                aria-label={searchPlaceholder}
+                                aria-label={resolvedSearchPlaceholder}
                                 className="h-9 py-0"
                                 onChange={handleSearchChange}
                                 onKeyDown={handleSearchKeyDown}
-                                placeholder={searchPlaceholder}
+                                placeholder={resolvedSearchPlaceholder}
                                 ref={searchInputRef}
                                 type="text"
                                 value={localQuery}
@@ -408,7 +411,7 @@ export function DetailNavigationSheet<T extends { id: string }>({
                             {hasClearButton ? (
                                 <InputGroupAddon align="inline-end">
                                     <InputGroupButton
-                                        aria-label="Clear search"
+                                        aria-label={t('shared.detailNavigation.clearSearch')}
                                         onClick={handleSearchClear}
                                         size="icon-sm"
                                         type="button"
@@ -472,8 +475,8 @@ export function DetailNavigationSheet<T extends { id: string }>({
                 ) : (
                     <div className="text-muted-foreground flex flex-1 items-center justify-center px-4 text-center text-sm">
                         {trimmedQuery.length > 0
-                            ? `No items match "${trimmedQuery}".`
-                            : 'No items match the current filter.'}
+                            ? t('shared.detailNavigation.noItemsMatchQuery', { query: trimmedQuery })
+                            : t('shared.detailNavigation.noItemsMatchFilter')}
                     </div>
                 )}
             </SheetContent>

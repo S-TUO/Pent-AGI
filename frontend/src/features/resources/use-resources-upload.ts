@@ -4,10 +4,10 @@ import { toast } from 'sonner';
 
 import type { UserResourceFragmentFragment } from '@/graphql/types';
 
-import { pluralizeItems } from '@/components/shared/file-manager';
 import { ResourcesDocument } from '@/graphql/types';
 import { noteLocalWrite, RESOURCES_CACHE_FIELD } from '@/lib/apollo';
 import { api, getApiErrorMessage, unwrapApiResponse } from '@/lib/axios';
+import i18n from '@/lib/i18n';
 import { validateUploadBatch } from '@/lib/upload-validation';
 import { useOptionalResources } from '@/providers/resources-provider';
 
@@ -66,18 +66,21 @@ interface UseResourcesUploadResult {
     uploadFiles: (selectedFiles: File[], options?: UploadOptions) => Promise<null | UploadResponse>;
 }
 
-const UPLOAD_OVERWRITE_HINT = 'Resource already exists — please rename or remove the existing entry';
-
 const buildUploadSuccessMessage = (uploadedCount: number, dir?: string) => {
-    const target = dir ? `to /${dir}` : 'to your library';
-
     if (uploadedCount === 1) {
-        return { description: `Uploaded ${target}`, title: 'File uploaded' };
+        return {
+            description: dir
+                ? i18n.t('resources.toasts.uploadedTo', { dir })
+                : i18n.t('resources.toasts.uploadedToLibrary'),
+            title: i18n.t('resources.toasts.fileUploaded'),
+        };
     }
 
     return {
-        description: `${uploadedCount} files uploaded ${target}`,
-        title: `${uploadedCount} ${pluralizeItems(uploadedCount)} uploaded`,
+        description: dir
+            ? i18n.t('resources.toasts.filesUploadedTo', { count: uploadedCount, dir })
+            : i18n.t('resources.toasts.filesUploadedToLibrary', { count: uploadedCount }),
+        title: i18n.t('resources.toasts.itemsUploaded', { count: uploadedCount }),
     };
 };
 
@@ -140,7 +143,7 @@ export function useResourcesUpload({ defaultDir, onSuccess }: UseResourcesUpload
             });
 
             if (validationError) {
-                toast.error('Upload failed', { description: validationError });
+                toast.error(i18n.t('resources.toasts.uploadFailed'), { description: validationError });
 
                 return null;
             }
@@ -200,11 +203,11 @@ export function useResourcesUpload({ defaultDir, onSuccess }: UseResourcesUpload
 
                 return data;
             } catch (error) {
-                const description = getApiErrorMessage(error, 'Failed to upload files', {
-                    409: UPLOAD_OVERWRITE_HINT,
+                const description = getApiErrorMessage(error, i18n.t('resources.toasts.uploadError'), {
+                    409: i18n.t('resources.toasts.uploadConflict'),
                 });
 
-                toast.error('Upload failed', { description });
+                toast.error(i18n.t('resources.toasts.uploadFailed'), { description });
 
                 return null;
             } finally {

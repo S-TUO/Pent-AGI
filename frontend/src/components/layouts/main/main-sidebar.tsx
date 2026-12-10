@@ -126,7 +126,7 @@ export function MainSidebar() {
                                 <SidebarMenuButton asChild>
                                     <Link to={routes.newFlow}>
                                         <Plus />
-                                        New Flow
+                                        {t('layout.mainSidebar.newFlow')}
                                     </Link>
                                 </SidebarMenuButton>
                             </SidebarMenuItem>
@@ -137,7 +137,7 @@ export function MainSidebar() {
                                 >
                                     <Link to={routes.dashboard}>
                                         <LayoutDashboard />
-                                        Dashboard
+                                        {t('layout.mainSidebar.dashboard')}
                                     </Link>
                                 </SidebarMenuButton>
                             </SidebarMenuItem>
@@ -148,7 +148,7 @@ export function MainSidebar() {
                                 >
                                     <Link to={routes.flows}>
                                         <GitFork />
-                                        Flows
+                                        {t('layout.mainSidebar.flows')}
                                     </Link>
                                 </SidebarMenuButton>
                                 <SidebarMenuAction
@@ -157,7 +157,7 @@ export function MainSidebar() {
                                     showOnHover
                                 >
                                     <Link
-                                        aria-label="New flow"
+                                        aria-label={t('layout.mainSidebar.newFlowLabel')}
                                         to={routes.newFlow}
                                     >
                                         <Plus />
@@ -171,7 +171,7 @@ export function MainSidebar() {
                                 >
                                     <Link to={routes.templates}>
                                         <FileText />
-                                        Templates
+                                        {t('layout.mainSidebar.templates')}
                                     </Link>
                                 </SidebarMenuButton>
                                 <SidebarMenuAction
@@ -180,7 +180,7 @@ export function MainSidebar() {
                                     showOnHover
                                 >
                                     <Link
-                                        aria-label="New template"
+                                        aria-label={t('layout.mainSidebar.newTemplate')}
                                         to={routes.newTemplate}
                                     >
                                         <Plus />
@@ -194,7 +194,7 @@ export function MainSidebar() {
                                 >
                                     <Link to={routes.resources}>
                                         <Folder />
-                                        Resources
+                                        {t('layout.mainSidebar.resources')}
                                     </Link>
                                 </SidebarMenuButton>
                                 <SidebarMenuAction
@@ -214,7 +214,7 @@ export function MainSidebar() {
                                 >
                                     <Link to={routes.knowledges}>
                                         <LibraryBig />
-                                        Knowledges
+                                        {t('layout.mainSidebar.knowledges')}
                                     </Link>
                                 </SidebarMenuButton>
                                 <SidebarMenuAction
@@ -223,7 +223,7 @@ export function MainSidebar() {
                                     showOnHover
                                 >
                                     <Link
-                                        aria-label="New knowledge"
+                                        aria-label={t('layout.mainSidebar.newKnowledge')}
                                         to={routes.newKnowledge}
                                     >
                                         <Plus />
@@ -238,7 +238,7 @@ export function MainSidebar() {
                     <SidebarGroup>
                         <SidebarGroupLabel className="flex items-center gap-2">
                             <Clock />
-                            Recent Flows
+                            {t('layout.mainSidebar.recentFlows')}
                         </SidebarGroupLabel>
                         <SidebarGroupContent>
                             <SidebarMenu>
@@ -261,7 +261,7 @@ export function MainSidebar() {
                     <SidebarGroup>
                         <SidebarGroupLabel className="flex items-center gap-2">
                             <Star />
-                            Favorite Flows
+                            {t('layout.mainSidebar.favoriteFlows')}
                         </SidebarGroupLabel>
                         <SidebarGroupContent>
                             <SidebarMenu>
@@ -337,7 +337,7 @@ export function MainSidebar() {
                                             variant="secondary"
                                         >
                                             {user?.type === 'local'
-                                                ? 'Local'
+                                                ? t('layout.mainSidebar.localAccount')
                                                 : (formatAccountProvider(user?.provider) ?? 'OAuth')}
                                         </Badge>
                                     </div>
@@ -356,21 +356,21 @@ export function MainSidebar() {
                                     >
                                         <TabsList className="dark:bg-background h-7 p-0.5">
                                             <TabsTrigger
-                                                aria-label="System theme"
+                                                aria-label={t('layout.mainSidebar.systemTheme')}
                                                 className="dark:data-[state=active]:bg-card h-6 px-2"
                                                 value="system"
                                             >
                                                 <Monitor className="size-4" />
                                             </TabsTrigger>
                                             <TabsTrigger
-                                                aria-label="Light theme"
+                                                aria-label={t('layout.mainSidebar.lightTheme')}
                                                 className="dark:data-[state=active]:bg-card h-6 px-2"
                                                 value="light"
                                             >
                                                 <Sun className="size-4" />
                                             </TabsTrigger>
                                             <TabsTrigger
-                                                aria-label="Dark theme"
+                                                aria-label={t('layout.mainSidebar.darkTheme')}
                                                 className="dark:data-[state=active]:bg-card h-6 px-2"
                                                 value="dark"
                                             >
@@ -424,6 +424,8 @@ export function MainSidebar() {
 }
 
 function FlowMenuItem({ activeFlowId, flow, isFavorite, isToggleShown, onToggleFavorite }: FlowMenuItemProps) {
+    const { t } = useTranslation();
+
     return (
         <SidebarMenuItem>
             <SidebarMenuButton
@@ -442,7 +444,7 @@ function FlowMenuItem({ activeFlowId, flow, isFavorite, isToggleShown, onToggleF
             </SidebarMenuButton>
             {isToggleShown && (
                 <SidebarMenuAction
-                    aria-label="Toggle favorite"
+                    aria-label={t('layout.mainSidebar.toggleFavorite')}
                     aria-pressed={isFavorite}
                     className="data-[state=open]:bg-accent rounded-sm"
                     onClick={() => onToggleFavorite(flow.id)}

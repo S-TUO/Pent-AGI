@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import type { ReactNode } from 'react';
 
 import { useMutation } from '@apollo/client/react';
@@ -71,14 +72,14 @@ import { useFlow } from '@/providers/flow-provider';
 import { type Flow as FlowItem, useFlows } from '@/providers/flows-provider';
 import { useProviders } from '@/providers/providers-provider';
 
-const renderFlowItem = (item: FlowItem, isCurrent: boolean): ReactNode => (
+const renderFlowItem = (item: FlowItem, isCurrent: boolean, t: TFunction): ReactNode => (
     <>
         <FlowStatusIcon
             className="size-3 shrink-0"
             status={item.status}
         />
         <span className={cn('min-w-0 flex-1 truncate', isCurrent && 'font-medium')}>
-            {item.title || `Flow #${item.id}`}
+            {item.title || t('flows.page.untitledFlow', { id: item.id })}
         </span>
         <Badge
             className="ml-auto shrink-0 font-mono text-[10px]"
@@ -90,6 +91,8 @@ const renderFlowItem = (item: FlowItem, isCurrent: boolean): ReactNode => (
 );
 
 function Flow() {
+    const { t } = useTranslation();
+    const renderItem = useCallback((item: FlowItem, isCurrent: boolean) => renderFlowItem(item, isCurrent, t), [t]);
     const { isDesktop, isMobile } = useBreakpoint();
     const navigate = useNavigate();
 
@@ -158,15 +161,15 @@ function Flow() {
                 });
 
                 if (data?.renameFlow === ResultType.Success) {
-                    toast.success('Flow renamed successfully');
+                    toast.success(t('flows.actions.renameSuccess'));
                     handleFlowRenameCancel();
                 }
             } catch (error) {
-                const errorMessage = error instanceof Error ? error.message : 'Failed to rename flow';
+                const errorMessage = error instanceof Error ? error.message : t('flows.actions.renameError');
                 toast.error(errorMessage);
             }
         });
-    }, [editingInputRef, flowId, handleFlowRenameCancel, renameFlowMutation, setOptimisticFlowTitle]);
+    }, [editingInputRef, flowId, handleFlowRenameCancel, renameFlowMutation, setOptimisticFlowTitle, t]);
 
     const handleFlowFinish = useCallback(async () => {
         if (!flow) {
@@ -214,7 +217,7 @@ function Flow() {
                         <Breadcrumb className="min-w-0 flex-1">
                             <BreadcrumbList className="min-w-0 flex-nowrap">
                                 <BreadcrumbItem className="min-w-0">
-                                    <BreadcrumbPage>Flow</BreadcrumbPage>
+                                    <BreadcrumbPage>{t('flows.page.breadcrumb')}</BreadcrumbPage>
                                 </BreadcrumbItem>
                             </BreadcrumbList>
                         </Breadcrumb>
@@ -224,7 +227,7 @@ function Flow() {
                     <ErrorState
                         message={flowLoadError.message}
                         onRetry={refetchFlow}
-                        title="Error loading flow"
+                        title={t('flows.page.errorTitle')}
                     />
                 </div>
             </>
@@ -254,7 +257,7 @@ function Flow() {
                                     <>
                                         <FlowStatusIcon
                                             status={flow.status}
-                                            tooltip={formatName(flow.status)}
+                                            tooltip={t(`flows.status.${flow.status}`)}
                                         />
 
                                         <ProviderIcon
@@ -262,7 +265,9 @@ function Flow() {
                                             provider={flow.provider}
                                             tooltip={
                                                 isProviderGone
-                                                    ? `${formatName(flow.provider.name)} (unavailable)`
+                                                    ? t('flows.page.providerUnavailable', {
+                                                          name: formatName(flow.provider.name),
+                                                      })
                                                     : formatName(flow.provider.name)
                                             }
                                         />
@@ -276,7 +281,7 @@ function Flow() {
                                         inputRef={editingInputRef}
                                         onCancel={handleFlowRenameCancel}
                                         onSave={handleFlowRenameSave}
-                                        placeholder="Flow title"
+                                        placeholder={t('flows.actions.titlePlaceholder')}
                                     />
                                 ) : flow ? (
                                     <Tooltip>
@@ -285,14 +290,14 @@ function Flow() {
                                                 className="max-w-64 min-w-0 cursor-text truncate select-none"
                                                 onDoubleClick={handleFlowRenameStart}
                                             >
-                                                {flowTitle || 'Select a flow'}
+                                                {flowTitle || t('flows.page.selectFlow')}
                                             </BreadcrumbPage>
                                         </TooltipTrigger>
-                                        <TooltipContent>Double-click to rename</TooltipContent>
+                                        <TooltipContent>{t('flows.page.doubleClickToRename')}</TooltipContent>
                                     </Tooltip>
                                 ) : (
                                     <BreadcrumbPage className="min-w-0 truncate">
-                                        {flowTitle || 'Select a flow'}
+                                        {flowTitle || t('flows.page.selectFlow')}
                                     </BreadcrumbPage>
                                 )}
                             </BreadcrumbItem>
@@ -304,14 +309,14 @@ function Flow() {
                     {!isMobile && (
                         <DetailNavigationToolbar<FlowItem>
                             controller={flowNav}
-                            renderItem={renderFlowItem}
+                            renderItem={renderItem}
                             sheetIcon={<GitFork className="size-4" />}
-                            sheetTitle="Flows"
+                            sheetTitle={t('flows.list.title')}
                         />
                     )}
                     {flowId && !isMobile && isFavoriteSlotShown && (
                         <Button
-                            aria-label="Toggle favorite"
+                            aria-label={t('flows.actions.toggleFavorite')}
                             aria-pressed={isFavoriteFlow(flowId)}
                             className="shrink-0"
                             disabled={!isFavoriteToggleable}
@@ -325,7 +330,7 @@ function Flow() {
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                             <Button
-                                aria-label="Flow actions"
+                                aria-label={t('flows.page.flowActions')}
                                 className="size-8 p-0"
                                 variant="ghost"
                             >
@@ -346,11 +351,11 @@ function Flow() {
                                         onSelect={(event) => event.preventDefault()}
                                     >
                                         <GitFork />
-                                        Flows
+                                        {t('flows.list.title')}
                                         <div className="-my-1.5 -mr-2 ml-auto flex items-center">
                                             <DetailNavigationButtons<FlowItem>
                                                 controller={flowNav}
-                                                sheetTitle="Flows"
+                                                sheetTitle={t('flows.list.title')}
                                                 size="sm"
                                             />
                                         </div>
@@ -367,7 +372,9 @@ function Flow() {
                                                         : 'size-4'
                                                 }
                                             />
-                                            {isFavoriteFlow(flowId) ? 'Remove from favorites' : 'Add to favorites'}
+                                            {isFavoriteFlow(flowId)
+                                                ? t('flows.actions.removeFromFavorites')
+                                                : t('flows.actions.addToFavorites')}
                                         </DropdownMenuItem>
                                     )}
                                     <DropdownMenuSeparator />
@@ -378,7 +385,7 @@ function Flow() {
                                 onClick={handleFlowRenameStart}
                             >
                                 <PencilLine className="size-3" />
-                                Rename
+                                {t('common.rename')}
                             </DropdownMenuItem>
                             {isFlowRunning && (
                                 <DropdownMenuItem
@@ -388,12 +395,12 @@ function Flow() {
                                     {isFinishing ? (
                                         <>
                                             <Spinner variant="circle" />
-                                            Finishing...
+                                            {t('flows.actions.finishing')}
                                         </>
                                     ) : (
                                         <>
                                             <Pause />
-                                            Finish
+                                            {t('flows.actions.finish')}
                                         </>
                                     )}
                                 </DropdownMenuItem>
@@ -406,12 +413,12 @@ function Flow() {
                                 {isDeleting ? (
                                     <>
                                         <Spinner variant="circle" />
-                                        Deleting...
+                                        {t('flows.actions.deleting')}
                                     </>
                                 ) : (
                                     <>
                                         <Trash />
-                                        Delete
+                                        {t('common.delete')}
                                     </>
                                 )}
                             </DropdownMenuItem>
@@ -422,9 +429,9 @@ function Flow() {
             {isMobile && (
                 <DetailNavigationSheet<FlowItem>
                     controller={flowNav}
-                    renderItem={renderFlowItem}
+                    renderItem={renderItem}
                     sheetIcon={<GitFork className="size-4" />}
-                    sheetTitle="Flows"
+                    sheetTitle={t('flows.list.title')}
                 />
             )}
             <div className="relative flex h-[calc(100dvh-3rem)] w-full max-w-full flex-1">
@@ -466,8 +473,8 @@ function Flow() {
                 )}
             </div>
             <ConfirmationDialog
-                cancelText="Cancel"
-                confirmText="Delete"
+                cancelText={t('common.cancel')}
+                confirmText={t('common.delete')}
                 handleConfirm={handleFlowDelete}
                 handleOpenChange={setIsDeleteDialogOpen}
                 isOpen={isDeleteDialogOpen}

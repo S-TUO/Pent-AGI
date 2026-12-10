@@ -6,6 +6,7 @@ import {
     KnowledgeDocumentDocument,
     SettingsProvidersDocument,
 } from '@/graphql/types';
+import i18n from '@/lib/i18n';
 
 import { apolloTitle } from './apollo-title';
 import { formatPromptId } from './format-prompt-id';
@@ -18,7 +19,8 @@ export interface RouteTitleHandle {
 /**
  * A `handle.title` value can be one of three forms:
  *   - `string` — fully static, known at build time.
- *   - `(params) => string` — derived synchronously from URL params.
+ *   - `(params) => string` — resolved at render from URL params and the
+ *     current language, so a translated title follows a language switch.
  *   - `ComponentType<{ params }>` — reactive (e.g. subscribes to Apollo
  *     cache for resource-driven titles). Must be produced by `apolloTitle()`
  *     so the marker it attaches lets `DocumentTitle` distinguish a component
@@ -34,66 +36,73 @@ export type TitleResolver = ((params: RouteParams) => string) | ComponentType<{ 
  * from this registry onto the matching <Route>.
  */
 export const routeTitles = {
-    account: { title: 'Account' },
-    apiTokens: { title: 'API Tokens' },
-    dashboard: { title: 'Dashboard' },
+    account: { title: () => i18n.t('layout.routeTitles.account') },
+    apiTokens: { title: () => i18n.t('layout.routeTitles.apiTokens') },
+    dashboard: { title: () => i18n.t('layout.routeTitles.dashboard') },
     flow: {
         title: apolloTitle({
             document: FlowDocument,
             select: (data, { flowId }) =>
-                data?.flow?.title && flowId ? `Flow #${flowId} — ${data.flow.title}` : 'Flow',
+                data?.flow?.title && flowId
+                    ? i18n.t('layout.routeTitles.flowNumbered', { id: flowId, title: data.flow.title })
+                    : i18n.t('layout.routeTitles.flow'),
             variables: ({ flowId }) => (flowId ? { id: flowId } : null),
         }),
     },
-    flowReport: { title: 'Flow report' },
-    flows: { title: 'Flows' },
+    flowReport: { title: () => i18n.t('layout.routeTitles.flowReport') },
+    flows: { title: () => i18n.t('layout.routeTitles.flows') },
     knowledge: {
         title: apolloTitle({
             document: KnowledgeDocumentDocument,
             select: (data, { knowledgeId }) =>
-                knowledgeId === 'new' ? 'New knowledge' : data?.knowledgeDocument?.question || 'Knowledge',
+                knowledgeId === 'new'
+                    ? i18n.t('layout.routeTitles.newKnowledge')
+                    : data?.knowledgeDocument?.question || i18n.t('layout.routeTitles.knowledge'),
             variables: ({ knowledgeId }) => (!knowledgeId || knowledgeId === 'new' ? null : { id: knowledgeId }),
         }),
     },
-    knowledges: { title: 'Knowledges' },
-    login: { title: 'Login' },
-    newFlow: { title: 'New flow' },
+    knowledges: { title: () => i18n.t('layout.routeTitles.knowledges') },
+    login: { title: () => i18n.t('layout.routeTitles.login') },
+    newFlow: { title: () => i18n.t('layout.routeTitles.newFlow') },
     oauth: { title: 'OAuth' },
     prompt: {
-        title: (params: RouteParams) => (params.promptId ? formatPromptId(params.promptId) : 'Prompt'),
+        title: (params: RouteParams) =>
+            params.promptId ? formatPromptId(params.promptId) : i18n.t('layout.routeTitles.prompt'),
     },
-    prompts: { title: 'Prompts' },
+    prompts: { title: () => i18n.t('layout.routeTitles.prompts') },
 
     provider: {
         title: apolloTitle({
             document: SettingsProvidersDocument,
             select: (data, { providerId }) => {
                 if (providerId === 'new') {
-                    return 'New provider';
+                    return i18n.t('layout.routeTitles.newProvider');
                 }
 
                 const provider = data?.settingsProviders.userDefined?.find(
                     (candidate) => String(candidate.id) === providerId,
                 );
 
-                return provider?.name || 'Provider';
+                return provider?.name || i18n.t('layout.routeTitles.provider');
             },
             variables: ({ providerId }) => (providerId === 'new' ? null : {}),
         }),
     },
 
-    providers: { title: 'Providers' },
+    providers: { title: () => i18n.t('layout.routeTitles.providers') },
 
-    resources: { title: 'Resources' },
+    resources: { title: () => i18n.t('layout.routeTitles.resources') },
 
     template: {
         title: apolloTitle({
             document: FlowTemplateDocument,
             select: (data, { templateId }) =>
-                templateId === 'new' ? 'New template' : data?.flowTemplate?.title || 'Template',
+                templateId === 'new'
+                    ? i18n.t('layout.routeTitles.newTemplate')
+                    : data?.flowTemplate?.title || i18n.t('layout.routeTitles.template'),
             variables: ({ templateId }) => (!templateId || templateId === 'new' ? null : { templateId }),
         }),
     },
 
-    templates: { title: 'Templates' },
+    templates: { title: () => i18n.t('layout.routeTitles.templates') },
 } as const satisfies Record<string, RouteTitleHandle>;

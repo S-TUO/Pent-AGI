@@ -13,6 +13,7 @@ import {
     Terminal,
     User as UserIcon,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { MessageLogType } from '@/graphql/types';
@@ -38,9 +39,23 @@ const messageTypeIcons: Record<MessageLogType, LucideIcon> = {
     [MessageLogType.Terminal]: Terminal,
     [MessageLogType.Thoughts]: Brain,
 };
+const labelKeys: Record<MessageLogType, string> = {
+    [MessageLogType.Advice]: 'flows.messageTypes.advice',
+    [MessageLogType.Answer]: 'flows.messageTypes.answer',
+    [MessageLogType.Ask]: 'flows.messageTypes.ask',
+    [MessageLogType.Browser]: 'flows.messageTypes.browser',
+    [MessageLogType.Done]: 'flows.messageTypes.done',
+    [MessageLogType.File]: 'flows.messageTypes.file',
+    [MessageLogType.Input]: 'flows.messageTypes.input',
+    [MessageLogType.Report]: 'flows.messageTypes.report',
+    [MessageLogType.Search]: 'flows.messageTypes.search',
+    [MessageLogType.Terminal]: 'flows.messageTypes.terminal',
+    [MessageLogType.Thoughts]: 'flows.messageTypes.thoughts',
+};
 const defaultIcon = Brain;
 
 function FlowMessageTypeIcon({ className, type, tooltip = type }: MessageTypeIconProps) {
+    const { t } = useTranslation();
     const Icon = type ? messageTypeIcons[type] || defaultIcon : defaultIcon;
     const iconElement = <Icon className={cn('size-3 shrink-0', className)} />;
 
@@ -51,7 +66,9 @@ function FlowMessageTypeIcon({ className, type, tooltip = type }: MessageTypeIco
     return (
         <Tooltip>
             <TooltipTrigger asChild>{iconElement}</TooltipTrigger>
-            <TooltipContent>{formatName(tooltip)}</TooltipContent>
+            <TooltipContent>
+                {tooltip in labelKeys ? t(labelKeys[tooltip as MessageLogType]) : formatName(tooltip)}
+            </TooltipContent>
         </Tooltip>
     );
 }

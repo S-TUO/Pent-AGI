@@ -40,6 +40,7 @@ import {
     useRef,
     useState,
 } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 import { useDebouncedCallback } from 'use-debounce';
 
@@ -198,8 +199,10 @@ interface DataTableFilterProps {
 }
 
 function DataTableEmptyState({ entityName, filterValue }: DataTableEmptyStateProps) {
+    const { t } = useTranslation();
+
     if (!entityName) {
-        return <>No results.</>;
+        return <>{t('ui.dataTable.noResultsSentence')}</>;
     }
 
     const hasFilter = filterValue.length > 0;
@@ -211,10 +214,16 @@ function DataTableEmptyState({ entityName, filterValue }: DataTableEmptyStatePro
                 <EmptyMedia variant="icon">
                     <Icon />
                 </EmptyMedia>
-                <EmptyTitle>{hasFilter ? 'No matches' : `No ${entityName} yet`}</EmptyTitle>
+                <EmptyTitle>
+                    {hasFilter ? t('ui.dataTable.noMatches') : t('ui.dataTable.emptyEntity', { entityName })}
+                </EmptyTitle>
                 {hasFilter ? (
                     <EmptyDescription>
-                        No {entityName} match <code>{filterValue}</code>. Try a different query.
+                        <Trans
+                            components={{ code: <code /> }}
+                            i18nKey="ui.dataTable.noMatchesDescription"
+                            values={{ entityName, filterValue }}
+                        />
                     </EmptyDescription>
                 ) : null}
             </EmptyHeader>
@@ -321,7 +330,7 @@ function DataTable<TData, TValue = unknown>({
     data,
     empty,
     filterColumn,
-    filterPlaceholder = 'Filter...',
+    filterPlaceholder,
     filterValue: externalFilterValue,
     getRowId,
     initialPageSize = 10,
@@ -337,6 +346,7 @@ function DataTable<TData, TValue = unknown>({
     renderSubComponent,
     storageKey: explicitStorageKey,
 }: DataTableProps<TData, TValue>) {
+    const { t } = useTranslation();
     const isColumnVisibilityControlled = externalColumnVisibility !== undefined;
     const isPageControlled = externalPageIndex !== undefined;
     const isFilterControlled = externalFilterValue !== undefined && onFilterChange !== undefined;
@@ -702,7 +712,7 @@ function DataTable<TData, TValue = unknown>({
                 {searchCandidateIds.length > 0 ? (
                     <DataTableFilter
                         onQueryChange={(value) => table.setGlobalFilter(value)}
-                        placeholder={filterPlaceholder}
+                        placeholder={filterPlaceholder ?? t('ui.dataTable.filterPlaceholder')}
                         query={effectiveQuery}
                     />
                 ) : null}
@@ -710,7 +720,7 @@ function DataTable<TData, TValue = unknown>({
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                             <Button
-                                aria-label="Search in"
+                                aria-label={t('ui.dataTable.searchIn')}
                                 className="shrink-0"
                                 size="icon"
                                 variant="outline"
@@ -760,7 +770,7 @@ function DataTable<TData, TValue = unknown>({
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                         <Button
-                            aria-label="Columns"
+                            aria-label={t('ui.dataTable.columns')}
                             className="ml-auto shrink-0"
                             size="icon"
                             variant="outline"
@@ -861,18 +871,14 @@ function DataTable<TData, TValue = unknown>({
             </div>
             <div className="flex flex-wrap items-center justify-between gap-4 px-4 py-4">
                 <div className="text-muted-foreground flex-1 text-xs text-nowrap">
-                    {totalRows > 0 ? (
-                        <>
-                            Showing {rangeStart}–{rangeEnd} of {totalRows}
-                        </>
-                    ) : empty?.entityName ? (
-                        `No ${empty.entityName}`
-                    ) : (
-                        'No results'
-                    )}
+                    {totalRows > 0
+                        ? t('ui.dataTable.showingRange', { end: rangeEnd, start: rangeStart, total: totalRows })
+                        : empty?.entityName
+                          ? t('ui.dataTable.noEntity', { entityName: empty.entityName })
+                          : t('ui.dataTable.noResults')}
                 </div>
                 <div className="flex items-center gap-2">
-                    <span className="text-xs font-medium">Rows per page</span>
+                    <span className="text-xs font-medium">{t('ui.dataTable.rowsPerPage')}</span>
                     <Select
                         onValueChange={(value) => {
                             const pageSize = value === 'all' ? data.length : Number.parseInt(value, 10);
@@ -881,7 +887,7 @@ function DataTable<TData, TValue = unknown>({
                         value={pageSizeValue}
                     >
                         <SelectTrigger
-                            aria-label="Rows per page"
+                            aria-label={t('ui.dataTable.rowsPerPage')}
                             className="h-7 w-16 text-xs"
                         >
                             <SelectValue />
@@ -898,13 +904,13 @@ function DataTable<TData, TValue = unknown>({
                                     {size}
                                 </SelectItem>
                             ))}
-                            <SelectItem value="all">All</SelectItem>
+                            <SelectItem value="all">{t('ui.dataTable.all')}</SelectItem>
                         </SelectContent>
                     </Select>
                 </div>
                 {pageCount > 0 ? (
                     <div className="flex items-center justify-center text-xs font-medium lg:w-24">
-                        Page {safePageIndex + 1} of {pageCount}
+                        {t('ui.dataTable.pageOf', { page: safePageIndex + 1, pageCount })}
                     </div>
                 ) : (
                     <div
@@ -914,7 +920,7 @@ function DataTable<TData, TValue = unknown>({
                 )}
                 <div className="flex items-center gap-1">
                     <Button
-                        aria-label="First page"
+                        aria-label={t('ui.dataTable.firstPage')}
                         disabled={!table.getCanPreviousPage()}
                         onClick={() => table.firstPage()}
                         size="icon-xs"
@@ -923,7 +929,7 @@ function DataTable<TData, TValue = unknown>({
                         <ChevronsLeft />
                     </Button>
                     <Button
-                        aria-label="Previous page"
+                        aria-label={t('ui.dataTable.previousPage')}
                         disabled={!table.getCanPreviousPage()}
                         onClick={() => table.previousPage()}
                         size="icon-xs"
@@ -932,7 +938,7 @@ function DataTable<TData, TValue = unknown>({
                         <ChevronLeft />
                     </Button>
                     <Button
-                        aria-label="Next page"
+                        aria-label={t('ui.dataTable.nextPage')}
                         disabled={!table.getCanNextPage()}
                         onClick={() => table.nextPage()}
                         size="icon-xs"
@@ -941,7 +947,7 @@ function DataTable<TData, TValue = unknown>({
                         <ChevronRight />
                     </Button>
                     <Button
-                        aria-label="Last page"
+                        aria-label={t('ui.dataTable.lastPage')}
                         disabled={!table.getCanNextPage()}
                         onClick={() => table.lastPage()}
                         size="icon-xs"
@@ -1014,6 +1020,7 @@ function DataTableColumnHeader<TData, TValue = unknown>({ column, title }: DataT
  * was the entire class of races the previous design carried.
  */
 function DataTableFilter({ onQueryChange, placeholder, query }: DataTableFilterProps) {
+    const { t } = useTranslation();
     const [localValue, setLocalValue] = useState(query);
     const lastEmittedReference = useRef(query);
     // Generated per-instance so pages with multiple DataTables (e.g.
@@ -1079,7 +1086,7 @@ function DataTableFilter({ onQueryChange, placeholder, query }: DataTableFilterP
             {localValue ? (
                 <InputGroupAddon align="inline-end">
                     <InputGroupButton
-                        aria-label="Clear search"
+                        aria-label={t('ui.dataTable.clearSearch')}
                         onClick={handleClear}
                         type="button"
                     >

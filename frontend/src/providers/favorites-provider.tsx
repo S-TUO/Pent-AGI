@@ -19,6 +19,7 @@ import {
     SettingsUserDocument,
     SettingsUserUpdatedDocument,
 } from '@/graphql/types';
+import i18n from '@/lib/i18n';
 import { Log } from '@/lib/log';
 import { useUser } from '@/providers/user-provider';
 
@@ -186,8 +187,9 @@ export function FavoritesProvider({ children }: FavoritesProviderProps) {
                         variables: { flowId: id },
                     });
                 } catch (error) {
-                    const errorMessage = error instanceof Error ? error.message : 'Failed to add favorite';
-                    toast.error('Failed to add to favorites', {
+                    const errorMessage =
+                        error instanceof Error ? error.message : i18n.t('notifications.favorites.addError');
+                    toast.error(i18n.t('notifications.favorites.addFailed'), {
                         description: errorMessage,
                     });
                     Log.error('Error adding favorite flow:', error);
@@ -210,8 +212,9 @@ export function FavoritesProvider({ children }: FavoritesProviderProps) {
                         variables: { flowId: id },
                     });
                 } catch (error) {
-                    const errorMessage = error instanceof Error ? error.message : 'Failed to remove favorite';
-                    toast.error('Failed to remove from favorites', {
+                    const errorMessage =
+                        error instanceof Error ? error.message : i18n.t('notifications.favorites.removeError');
+                    toast.error(i18n.t('notifications.favorites.removeFailed'), {
                         description: errorMessage,
                     });
                     Log.error('Error removing favorite flow:', error);

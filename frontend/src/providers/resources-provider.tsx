@@ -9,6 +9,7 @@ import { useResourcesRealtime } from '@/features/resources/use-resources-realtim
 import { ResourcesDocument } from '@/graphql/types';
 import { lastLocalWriteAt, RESOURCES_CACHE_FIELD } from '@/lib/apollo';
 import { api, getApiErrorMessage, unwrapApiResponse } from '@/lib/axios';
+import i18n from '@/lib/i18n';
 import { useUser } from '@/providers/user-provider';
 
 interface ResourcesContextValue {
@@ -116,7 +117,7 @@ export function ResourcesProvider({ children }: ResourcesProviderProps) {
                     return;
                 }
 
-                const message = getApiErrorMessage(caught, 'Failed to load resources');
+                const message = getApiErrorMessage(caught, i18n.t('notifications.resources.loadFailed'));
 
                 setRestError(new Error(message));
             } finally {

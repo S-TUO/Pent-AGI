@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { formatNumber } from '@/lib/utils/format';
 
@@ -25,6 +26,7 @@ export function ChartTooltip({
     payload?: Array<ChartTooltipPayloadEntry>;
     sessionKey?: number;
 }) {
+    const { t } = useTranslation();
     // Store in ref to avoid stale closures in effects
     const onFirstActiveRef = useRef(onFirstActive);
     useEffect(() => {
@@ -62,7 +64,7 @@ export function ChartTooltip({
                         className="size-2 rounded-full"
                         style={{ backgroundColor: entry.color }}
                     />
-                    <span className="text-muted-foreground">{entry.name}:</span>
+                    <span className="text-muted-foreground">{t('dashboard.tooltipLabel', { name: entry.name })}</span>
                     <span className="font-medium">
                         {formatter ? formatter(entry.value, entry.name) : formatNumber(entry.value)}
                     </span>

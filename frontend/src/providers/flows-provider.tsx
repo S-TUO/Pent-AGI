@@ -15,6 +15,7 @@ import {
     FlowsDocument,
     FlowUpdatedDocument,
 } from '@/graphql/types';
+import i18n from '@/lib/i18n';
 import { Log } from '@/lib/log';
 
 export type Flow = FlowFragmentFragment;
@@ -88,8 +89,8 @@ export function FlowsProvider({ children }: FlowsProviderProps) {
 
                 return null;
             } catch (error) {
-                const description = error instanceof Error ? error.message : 'An error occurred while creating flow';
-                toast.error('Failed to create flow', {
+                const description = error instanceof Error ? error.message : i18n.t('notifications.flows.createError');
+                toast.error(i18n.t('notifications.flows.createFailed'), {
                     description,
                 });
                 Log.error('Error creating flow:', error);
@@ -129,8 +130,8 @@ export function FlowsProvider({ children }: FlowsProviderProps) {
                 return null;
             } catch (error) {
                 const description =
-                    error instanceof Error ? error.message : 'An error occurred while creating assistant';
-                toast.error('Failed to create assistant', {
+                    error instanceof Error ? error.message : i18n.t('notifications.flows.createAssistantError');
+                toast.error(i18n.t('notifications.flows.createAssistantFailed'), {
                     description,
                 });
                 Log.error('Error creating assistant:', error);
@@ -149,9 +150,12 @@ export function FlowsProvider({ children }: FlowsProviderProps) {
                 return false;
             }
 
-            const flowDescription = `${title || 'Unknown'} (ID: ${flowId})`;
+            const flowDescription = i18n.t('notifications.flows.flowDescription', {
+                id: flowId,
+                title: title || i18n.t('notifications.flows.unknownTitle'),
+            });
 
-            const loadingToastId = toast.loading('Deleting flow...', {
+            const loadingToastId = toast.loading(i18n.t('notifications.flows.deleting'), {
                 description: flowDescription,
             });
 
@@ -160,14 +164,14 @@ export function FlowsProvider({ children }: FlowsProviderProps) {
                     variables: { flowId },
                 });
 
-                toast.success('Flow deleted successfully', {
+                toast.success(i18n.t('notifications.flows.deleted'), {
                     description: flowDescription,
                     id: loadingToastId,
                 });
 
                 return true;
             } catch (error) {
-                const errorMessage = error instanceof Error ? error.message : 'An error occurred while deleting flow';
+                const errorMessage = error instanceof Error ? error.message : i18n.t('notifications.flows.deleteError');
                 toast.error(errorMessage, {
                     description: flowDescription,
                     id: loadingToastId,
@@ -188,9 +192,12 @@ export function FlowsProvider({ children }: FlowsProviderProps) {
                 return false;
             }
 
-            const flowDescription = `${title || 'Unknown'} (ID: ${flowId})`;
+            const flowDescription = i18n.t('notifications.flows.flowDescription', {
+                id: flowId,
+                title: title || i18n.t('notifications.flows.unknownTitle'),
+            });
 
-            const loadingToastId = toast.loading('Finishing flow...', {
+            const loadingToastId = toast.loading(i18n.t('notifications.flows.finishing'), {
                 description: flowDescription,
             });
 
@@ -199,14 +206,14 @@ export function FlowsProvider({ children }: FlowsProviderProps) {
                     variables: { flowId },
                 });
 
-                toast.success('Flow finished successfully', {
+                toast.success(i18n.t('notifications.flows.finished'), {
                     description: flowDescription,
                     id: loadingToastId,
                 });
 
                 return true;
             } catch (error) {
-                const errorMessage = error instanceof Error ? error.message : 'An error occurred while finishing flow';
+                const errorMessage = error instanceof Error ? error.message : i18n.t('notifications.flows.finishError');
                 toast.error(errorMessage, {
                     description: flowDescription,
                     id: loadingToastId,

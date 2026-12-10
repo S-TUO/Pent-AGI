@@ -1,6 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 
 import { CheckCircle2, CircleDashed, CircleX, Clock, Loader2, PlayCircle } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { StatusType } from '@/graphql/types';
@@ -23,10 +24,11 @@ const statusIcons: Record<StatusType, { className: string; icon: LucideIcon }> =
 const defaultIcon = { className: 'text-muted-foreground', icon: CircleDashed };
 
 function FlowTaskStatusIcon({ className, status, tooltip }: FlowTaskStatusIconProps) {
+    const { t } = useTranslation();
     const { className: defaultClassName, icon: Icon } = status ? statusIcons[status] || defaultIcon : defaultIcon;
     const iconElement = (
         <Icon
-            aria-label={status ? formatName(status) : 'Unknown'}
+            aria-label={status ? t(`flows.status.${status}`) : t('flows.status.unknown')}
             className={cn('size-4 shrink-0', defaultClassName, tooltip && 'cursor-pointer', className)}
             role="img"
         />

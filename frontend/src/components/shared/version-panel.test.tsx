@@ -21,7 +21,6 @@ import {
     PENTAGI_RELEASES_URL,
     releaseNotesUrl,
     splitVersion,
-    UPDATE_INSTRUCTION,
     VersionPanel,
 } from './version-panel';
 
@@ -321,7 +320,9 @@ describe('describeVersion', () => {
         expect(presentation.latest).toBe('v2.4.0');
         expect(presentation.headline).toBe('New version v2.4.0 is available');
         expect(presentation.tooltip).toBe('New version v2.4.0 is available. Run the installer tool to update.');
-        expect(presentation.action).toBe(UPDATE_INSTRUCTION);
+        expect(presentation.action).toBe(
+            'Run the installer tool on the host where PentAGI is deployed and choose Maintenance → Update PentAGI.',
+        );
     });
 
     it('shows no indicator when the build is current', () => {

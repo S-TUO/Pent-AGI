@@ -4,6 +4,7 @@ import { useMutation } from '@apollo/client/react';
 import { Ellipsis, Eye, GitFork, Pause, Pencil, PencilLine, Plus, Star, Trash } from 'lucide-react';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import { useCallback, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 
@@ -47,31 +48,32 @@ import { useProviders } from '@/providers/providers-provider';
 
 const statusConfig: Record<
     StatusType,
-    { label: string; variant: 'default' | 'destructive' | 'outline' | 'secondary' }
+    { labelKey: string; variant: 'default' | 'destructive' | 'outline' | 'secondary' }
 > = {
     [StatusType.Created]: {
-        label: 'Created',
+        labelKey: 'flows.status.created',
         variant: 'outline',
     },
     [StatusType.Failed]: {
-        label: 'Failed',
+        labelKey: 'flows.status.failed',
         variant: 'outline',
     },
     [StatusType.Finished]: {
-        label: 'Finished',
+        labelKey: 'flows.status.finished',
         variant: 'secondary',
     },
     [StatusType.Running]: {
-        label: 'Running',
+        labelKey: 'flows.status.running',
         variant: 'outline',
     },
     [StatusType.Waiting]: {
-        label: 'Waiting',
+        labelKey: 'flows.status.waiting',
         variant: 'outline',
     },
 };
 
 function Flows() {
+    const { t } = useTranslation();
     const navigate = useNavigate();
     const location = useLocation();
     const { deleteFlow, finishFlow, flows, flowsError, isLoading, refetch } = useFlows();
@@ -143,14 +145,14 @@ function Flows() {
             });
 
             if (data?.renameFlow === ResultType.Success) {
-                toast.success('Flow renamed successfully');
+                toast.success(t('flows.actions.renameSuccess'));
                 setEditingFlowId(null);
             }
         } catch (error) {
-            const errorMessage = error instanceof Error ? error.message : 'Failed to rename flow';
+            const errorMessage = error instanceof Error ? error.message : t('flows.actions.renameError');
             toast.error(errorMessage);
         }
-    }, [editingFlowId, renameFlowMutation]);
+    }, [editingFlowId, renameFlowMutation, t]);
 
     const handleFlowRenameCancel = useCallback(() => {
         setEditingFlowId(null);
@@ -208,7 +210,7 @@ function Flows() {
                                     inputRef={editingInputRef}
                                     onCancel={handleFlowRenameCancel}
                                     onSave={handleFlowRenameSave}
-                                    placeholder="Flow title"
+                                    placeholder={t('flows.actions.titlePlaceholder')}
                                 />
                             </div>
                         );
@@ -220,7 +222,7 @@ function Flows() {
                 header: ({ column }) => (
                     <DataTableColumnHeader
                         column={column}
-                        title="Title"
+                        title={t('flows.list.columns.title')}
                     />
                 ),
                 meta: { searchable: true },
@@ -239,14 +241,14 @@ function Flows() {
                                 className="size-3"
                                 status={status}
                             />
-                            {config.label}
+                            {t(config.labelKey)}
                         </Badge>
                     );
                 },
                 header: ({ column }) => (
                     <DataTableColumnHeader
                         column={column}
-                        title="Status"
+                        title={t('common.status')}
                     />
                 ),
                 maxSize: 130,
@@ -271,7 +273,7 @@ function Flows() {
                 header: ({ column }) => (
                     <DataTableColumnHeader
                         column={column}
-                        title="Provider"
+                        title={t('flows.list.columns.provider')}
                     />
                 ),
                 id: 'provider',
@@ -297,7 +299,7 @@ function Flows() {
                     const terminals = flow.terminals || [];
 
                     if (terminals.length === 0) {
-                        return <span className="text-muted-foreground text-sm">No terminals</span>;
+                        return <span className="text-muted-foreground text-sm">{t('flows.list.noTerminals')}</span>;
                     }
 
                     const isAnyConnected = terminals.some((t: TerminalFragmentFragment) => t.connected);
@@ -324,7 +326,11 @@ function Flows() {
                                         >
                                             <span className="text-xs">{terminal.image}</span>
                                             <span className="text-muted-foreground text-xs">
-                                                ({terminal.connected ? 'connected' : 'disconnected'})
+                                                (
+                                                {terminal.connected
+                                                    ? t('flows.list.connected')
+                                                    : t('flows.list.disconnected')}
+                                                )
                                             </span>
                                         </div>
                                     ))}
@@ -336,7 +342,7 @@ function Flows() {
                 header: ({ column }) => (
                     <DataTableColumnHeader
                         column={column}
-                        title="Terminals"
+                        title={t('flows.list.columns.terminals')}
                     />
                 ),
                 id: 'terminals',
@@ -361,11 +367,11 @@ function Flows() {
                 header: ({ column }) => (
                     <DataTableColumnHeader
                         column={column}
-                        title="Created"
+                        title={t('flows.list.columns.created')}
                     />
                 ),
                 maxSize: 170,
-                meta: { columnMenuLabel: 'Created' },
+                meta: { columnMenuLabel: t('flows.list.columns.created') },
                 minSize: 128,
                 size: 136,
                 sortingFn: (rowA, rowB) => {
@@ -385,11 +391,11 @@ function Flows() {
                 header: ({ column }) => (
                     <DataTableColumnHeader
                         column={column}
-                        title="Updated"
+                        title={t('flows.list.columns.updated')}
                     />
                 ),
                 maxSize: 170,
-                meta: { columnMenuLabel: 'Updated' },
+                meta: { columnMenuLabel: t('flows.list.columns.updated') },
                 minSize: 128,
                 size: 136,
                 sortingFn: (rowA, rowB) => {
@@ -408,7 +414,7 @@ function Flows() {
                         <div className="flex items-center justify-end gap-1 opacity-0 transition-opacity group-hover:opacity-100">
                             {canToggleFavorite(flow) && (
                                 <Toggle
-                                    aria-label="Toggle favorite"
+                                    aria-label={t('flows.actions.toggleFavorite')}
                                     className="border-none data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-yellow-500 data-[state=on]:*:[svg]:stroke-yellow-500"
                                     onClick={async (event) => {
                                         event.stopPropagation();
@@ -424,7 +430,7 @@ function Flows() {
                             <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
                                     <Button
-                                        aria-label="Open menu"
+                                        aria-label={t('flows.list.openMenu')}
                                         className="size-8 p-0"
                                         onClick={(e) => e.stopPropagation()}
                                         variant="ghost"
@@ -439,11 +445,11 @@ function Flows() {
                                 >
                                     <DropdownMenuItem onClick={() => handleFlowOpen(flow.id)}>
                                         <Eye />
-                                        View
+                                        {t('flows.actions.view')}
                                     </DropdownMenuItem>
                                     <DropdownMenuItem onClick={() => handleFlowRenameStart(flow)}>
                                         <PencilLine className="size-3" />
-                                        Rename
+                                        {t('common.rename')}
                                     </DropdownMenuItem>
                                     {isRunning && (
                                         <DropdownMenuItem
@@ -453,12 +459,12 @@ function Flows() {
                                             {finishingFlowIds.has(flow.id) ? (
                                                 <>
                                                     <Spinner variant="circle" />
-                                                    Finishing...
+                                                    {t('flows.actions.finishing')}
                                                 </>
                                             ) : (
                                                 <>
                                                     <Pause />
-                                                    Finish
+                                                    {t('flows.actions.finish')}
                                                 </>
                                             )}
                                         </DropdownMenuItem>
@@ -471,12 +477,12 @@ function Flows() {
                                         {deletingFlowIds.has(flow.id) ? (
                                             <>
                                                 <Spinner variant="circle" />
-                                                Deleting...
+                                                {t('flows.actions.deleting')}
                                             </>
                                         ) : (
                                             <>
                                                 <Trash />
-                                                Delete
+                                                {t('common.delete')}
                                             </>
                                         )}
                                     </DropdownMenuItem>
@@ -509,6 +515,7 @@ function Flows() {
             handleFlowRenameStart,
             isFavoriteFlow,
             isRenameLoading,
+            t,
             toggleFavoriteFlow,
         ],
     );
@@ -523,18 +530,20 @@ function Flows() {
                         <>
                             <ContextMenuItem onClick={async () => toggleFavoriteFlow(flow.id)}>
                                 <Star />
-                                {isFavoriteFlow(flow.id) ? 'Remove from favorites' : 'Add to favorites'}
+                                {isFavoriteFlow(flow.id)
+                                    ? t('flows.actions.removeFromFavorites')
+                                    : t('flows.actions.addToFavorites')}
                             </ContextMenuItem>
                             <ContextMenuSeparator />
                         </>
                     )}
                     <ContextMenuItem onClick={() => handleFlowOpen(flow.id)}>
                         <Eye />
-                        View
+                        {t('flows.actions.view')}
                     </ContextMenuItem>
                     <ContextMenuItem onClick={() => handleFlowRenameStart(flow)}>
                         <Pencil />
-                        Rename
+                        {t('common.rename')}
                     </ContextMenuItem>
 
                     {isRunning && (
@@ -543,7 +552,7 @@ function Flows() {
                             onClick={() => handleFlowFinish(flow)}
                         >
                             <Pause />
-                            {finishingFlowIds.has(flow.id) ? 'Finishing...' : 'Finish'}
+                            {finishingFlowIds.has(flow.id) ? t('flows.actions.finishing') : t('flows.actions.finish')}
                         </ContextMenuItem>
                     )}
                     <ContextMenuSeparator />
@@ -552,7 +561,7 @@ function Flows() {
                         onClick={() => handleFlowDeleteDialogOpen(flow)}
                     >
                         <Trash />
-                        {deletingFlowIds.has(flow.id) ? 'Deleting...' : 'Delete'}
+                        {deletingFlowIds.has(flow.id) ? t('flows.actions.deleting') : t('common.delete')}
                     </ContextMenuItem>
                 </>
             );
@@ -566,6 +575,7 @@ function Flows() {
             handleFlowOpen,
             handleFlowRenameStart,
             isFavoriteFlow,
+            t,
             toggleFavoriteFlow,
         ],
     );
@@ -582,12 +592,12 @@ function Flows() {
     const pageHeader = (
         <AppHeader>
             <AppHeaderContent>
-                <AppHeaderTitle icon={<GitFork className="size-4 shrink-0" />}>Flows</AppHeaderTitle>
+                <AppHeaderTitle icon={<GitFork className="size-4 shrink-0" />}>{t('flows.list.title')}</AppHeaderTitle>
             </AppHeaderContent>
             <AppHeaderActions>
                 <AppHeaderAction
                     icon={<Plus />}
-                    label="New Flow"
+                    label={t('flows.list.newFlow')}
                     onClick={() => navigate(routes.newFlow)}
                     variant="secondary"
                 />
@@ -601,8 +611,8 @@ function Flows() {
                 {pageHeader}
                 <div className="flex flex-1 flex-col gap-4 p-4">
                     <LoadingState
-                        description="Please wait while we fetch your conversation flows"
-                        title="Loading flows..."
+                        description={t('flows.list.loadingDescription')}
+                        title={t('flows.list.loadingTitle')}
                     />
                 </div>
             </>
@@ -618,7 +628,7 @@ function Flows() {
                     <ErrorState
                         message={flowsError.message}
                         onRetry={refetch}
-                        title="Error loading flows"
+                        title={t('flows.list.errorTitle')}
                     />
                 </div>
             </>
@@ -635,8 +645,8 @@ function Flows() {
                             <EmptyMedia variant="icon">
                                 <GitFork />
                             </EmptyMedia>
-                            <EmptyTitle>No flows found</EmptyTitle>
-                            <EmptyDescription>Get started by creating your first conversation flow</EmptyDescription>
+                            <EmptyTitle>{t('flows.list.emptyTitle')}</EmptyTitle>
+                            <EmptyDescription>{t('flows.list.emptyDescription')}</EmptyDescription>
                         </EmptyHeader>
                         <EmptyContent>
                             <Button
@@ -644,7 +654,7 @@ function Flows() {
                                 variant="secondary"
                             >
                                 <Plus />
-                                New Flow
+                                {t('flows.list.newFlow')}
                             </Button>
                         </EmptyContent>
                     </Empty>
@@ -661,11 +671,11 @@ function Flows() {
                     columns={columns}
                     data={flows}
                     empty={{ entityName: 'flows' }}
-                    filterPlaceholder="Filter flows..."
+                    filterPlaceholder={t('flows.list.filterPlaceholder')}
                     filterValue={filter}
                     getRowId={({ id }) => String(id)}
                     isVirtualized
-                    label="Flows"
+                    label={t('flows.list.title')}
                     onFilterChange={setFilter}
                     onPageChange={handlePageChange}
                     onRowClick={handleRowClick}
@@ -674,8 +684,8 @@ function Flows() {
                 />
 
                 <ConfirmationDialog
-                    cancelText="Cancel"
-                    confirmText="Delete"
+                    cancelText={t('common.cancel')}
+                    confirmText={t('common.delete')}
                     handleConfirm={handleFlowDelete}
                     handleOpenChange={setIsDeleteDialogOpen}
                     isOpen={isDeleteDialogOpen}

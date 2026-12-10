@@ -2,6 +2,7 @@ import type { ReactElement } from 'react';
 
 import { Trash2 } from 'lucide-react';
 import { cloneElement, isValidElement, useState } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -36,31 +37,48 @@ interface ConfirmationDialogProps {
 
 function ConfirmationDialog({
     cancelIcon,
-    cancelText = 'Cancel',
+    cancelText,
     cancelVariant = 'outline',
     confirmIcon = <Trash2 />,
-    confirmText = 'Confirm',
+    confirmText,
     confirmVariant = 'destructive',
     description,
     handleConfirm,
     handleOpenChange,
     isOpen,
-    itemName = 'this',
-    itemType = 'item',
+    itemName,
+    itemType,
     title,
 }: ConfirmationDialogProps) {
+    const { t } = useTranslation();
     const [isProcessing, setIsProcessing] = useState(false);
+    const defaultConfirmText = t('common.confirm');
+    const resolvedConfirmText = confirmText ?? defaultConfirmText;
 
-    // `verb !== 'Confirm'` treats the default confirmText as "no custom verb": a bare
-    // Confirm gets the generic "Confirm Action" title instead of "Confirm <itemType>".
-    const verb = confirmText.trim();
-    const resolvedTitle = title ?? (verb && verb !== 'Confirm' ? `${verb} ${itemType}` : 'Confirm Action');
+    // The default confirm text counts as "no custom verb": a bare Confirm gets the generic
+    // "Confirm Action" title instead of "Confirm <itemType>".
+    const verb = resolvedConfirmText.trim();
+    const hasCustomVerb = verb !== '' && verb !== defaultConfirmText;
+    const customVerbTitle =
+        itemType === undefined
+            ? t('shared.confirmationDialog.titleWithoutType', { verb })
+            : t('shared.confirmationDialog.title', { itemType, verb });
+    const resolvedTitle = title ?? (hasCustomVerb ? customVerbTitle : t('shared.confirmationDialog.defaultTitle'));
 
     const defaultDescription = description || (
-        <>
-            Are you sure you want to {verb.toLowerCase() || 'perform this action on'}{' '}
-            <strong className="text-foreground font-semibold">{itemName}</strong> {itemType}?
-        </>
+        <Trans
+            components={{ strong: <strong className="text-foreground font-semibold" /> }}
+            i18nKey={
+                itemType === undefined
+                    ? 'shared.confirmationDialog.descriptionWithoutType'
+                    : 'shared.confirmationDialog.description'
+            }
+            values={{
+                itemName: itemName ?? t('shared.confirmationDialog.defaultItemName'),
+                itemType,
+                verb: verb.toLowerCase() || t('shared.confirmationDialog.performThisActionOn'),
+            }}
+        />
     );
 
     const processIcon = (icon?: ConfirmationDialogIconProps): ConfirmationDialogIconProps | null => {
@@ -119,7 +137,7 @@ function ConfirmationDialog({
                         variant={cancelVariant}
                     >
                         {processIcon(cancelIcon)}
-                        {cancelText}
+                        {cancelText ?? t('common.cancel')}
                     </Button>
                     <Button
                         disabled={isProcessing}
@@ -129,7 +147,7 @@ function ConfirmationDialog({
                         variant={confirmVariant}
                     >
                         {isProcessing ? <Spinner variant="circle" /> : processIcon(confirmIcon)}
-                        {confirmText}
+                        {resolvedConfirmText}
                     </Button>
                 </DialogFooter>
             </DialogContent>

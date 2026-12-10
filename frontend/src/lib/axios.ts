@@ -2,6 +2,7 @@ import type { AxiosError, AxiosRequestConfig } from 'axios';
 
 import Axios from 'axios';
 
+import i18n from '@/lib/i18n';
 import { baseUrl } from '@/models/api';
 import { AUTH_STORAGE_KEY } from '@/providers/user-provider';
 
@@ -98,7 +99,7 @@ axios.interceptors.response.use(
                     if (err.response?.data) {
                         Log.warn(err.response.data);
                         const warns = err.response.data as Record<string, string[]>;
-                        const globalMessage = warns[''] || ['Please confirm your input.'];
+                        const globalMessage = warns[''] || [i18n.t('shared.api.confirmInput')];
                         error.message = globalMessage[0] as string;
                     }
 
@@ -189,7 +190,7 @@ export const unwrapApiResponse = <T>(response: ApiResponse<T>): T => {
     if (!isApiSuccess(response) || response.data == null) {
         const message = !isApiSuccess(response) ? (response.msg ?? response.error) : undefined;
 
-        throw new Error(message ?? 'Unexpected response from server');
+        throw new Error(message ?? i18n.t('shared.api.unexpectedResponse'));
     }
 
     return response.data;

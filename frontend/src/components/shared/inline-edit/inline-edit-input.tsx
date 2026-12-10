@@ -1,5 +1,6 @@
 import { Check, X } from 'lucide-react';
 import { type ChangeEvent, type KeyboardEvent, type Ref, useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group';
 import { Spinner } from '@/components/ui/spinner';
@@ -70,6 +71,7 @@ export function InlineEditInput({
     onSave,
     placeholder,
 }: InlineEditInputProps) {
+    const { t } = useTranslation();
     const [isBlank, setIsBlank] = useState(() => !defaultValue?.trim());
     const ownRef = useRef<HTMLInputElement>(null);
     const ref = useMemo(() => composeRefs(inputRef, ownRef), [inputRef]);
@@ -125,14 +127,14 @@ export function InlineEditInput({
                 className="gap-0 pr-2"
             >
                 <InputGroupButton
-                    aria-label="Save"
+                    aria-label={t('common.save')}
                     disabled={busy || isBlank}
                     onClick={onSave}
                 >
                     {busy ? <Spinner variant="circle" /> : <Check />}
                 </InputGroupButton>
                 <InputGroupButton
-                    aria-label="Cancel"
+                    aria-label={t('common.cancel')}
                     disabled={busy}
                     onClick={onCancel}
                 >

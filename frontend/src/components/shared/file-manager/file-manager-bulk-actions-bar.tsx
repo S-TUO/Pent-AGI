@@ -1,5 +1,6 @@
 import { Ellipsis, X } from 'lucide-react';
 import { type ComponentType, useCallback, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import ConfirmationDialog from '@/components/shared/confirmation-dialog';
 import { Button } from '@/components/ui/button';
@@ -14,7 +15,7 @@ import { cn } from '@/lib/utils';
 
 import type { FileManagerBulkAction, FileManagerLabels, FileNode } from './file-manager-types';
 
-import { formatFileSize, pluralizeItemsEnglish } from './file-manager-utils';
+import { formatFileSize } from './file-manager-utils';
 
 interface BulkActionButtonProps {
     action: FileManagerBulkAction;
@@ -65,6 +66,7 @@ export function FileManagerBulkActionsBar({
     selectedCount,
     selectionTotalBytes,
 }: FileManagerBulkActionsBarProps) {
+    const { t } = useTranslation();
     const [pendingAction, setPendingAction] = useState<FileManagerBulkAction | null>(null);
 
     const dedupedFiles = useMemo(() => {
@@ -133,13 +135,14 @@ export function FileManagerBulkActionsBar({
         return null;
     }
 
-    const pluralize = labels.pluralizeItems ?? pluralizeItemsEnglish;
-    const countLabel = pluralize(affectedCount);
-    const baseSelectedText = labels.selectedLabel?.(affectedCount) ?? `${affectedCount} selected`;
+    const countLabel =
+        labels.pluralizeItems?.(affectedCount) ?? t('shared.fileManager.items', { count: affectedCount });
+    const baseSelectedText =
+        labels.selectedLabel?.(affectedCount) ?? t('shared.fileManager.selected', { count: affectedCount });
     const sizeSuffix = (labels.formatSelectionSize ?? formatFileSize)(selectionTotalBytes);
     const selectedText = sizeSuffix ? `${baseSelectedText} · ${sizeSuffix}` : baseSelectedText;
-    const cancelText = labels.bulkCancel ?? 'Cancel';
-    const moreActionsText = labels.bulkMoreActions ?? 'More actions';
+    const cancelText = labels.bulkCancel ?? t('common.cancel');
+    const moreActionsText = labels.bulkMoreActions ?? t('shared.fileManager.moreActions');
 
     return (
         <>

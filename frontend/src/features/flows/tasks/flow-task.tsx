@@ -1,4 +1,5 @@
 import { memo, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import type { TaskFragmentFragment } from '@/graphql/types';
 
@@ -19,20 +20,21 @@ interface FlowTaskProps {
 const describeMissingSubtasks = (status: StatusType) => {
     switch (status) {
         case StatusType.Failed: {
-            return 'The task failed before any subtasks were created.';
+            return 'flows.tasks.failedBeforeSubtasks';
         }
 
         case StatusType.Finished: {
-            return 'The task ended before any subtasks were created.';
+            return 'flows.tasks.endedBeforeSubtasks';
         }
 
         default: {
-            return 'Waiting for subtasks to be created...';
+            return 'flows.tasks.waitingForSubtasks';
         }
     }
 };
 
 function FlowTask({ searchValue = '', task }: FlowTaskProps) {
+    const { t } = useTranslation();
     const { id, result, status, subtasks, title } = task;
     const [isDetailsVisible, setIsDetailsVisible] = useState(false);
 
@@ -91,7 +93,7 @@ function FlowTask({ searchValue = '', task }: FlowTaskProps) {
                 <FlowTaskStatusIcon
                     className="bg-background ring-border ring-background relative z-1 -mt-px size-5 rounded-full ring-3"
                     status={status}
-                    tooltip={`Task ID: ${id}`}
+                    tooltip={t('flows.log.taskId', { id })}
                 />
                 <div className="flex flex-1 flex-col gap-2">
                     <div className="font-semibold">
@@ -110,7 +112,11 @@ function FlowTask({ searchValue = '', task }: FlowTaskProps) {
                                 value={progress}
                             />
                             <div className="text-muted-foreground shrink-0 text-xs text-nowrap">
-                                {progress}% completed ({completedSubtasksCount} of {subtasks?.length})
+                                {t('flows.tasks.progress', {
+                                    completed: completedSubtasksCount,
+                                    progress,
+                                    total: subtasks?.length,
+                                })}
                             </div>
                         </div>
                     )}
@@ -121,7 +127,7 @@ function FlowTask({ searchValue = '', task }: FlowTaskProps) {
                                 className="cursor-pointer"
                                 onClick={() => setIsDetailsVisible(!isDetailsVisible)}
                             >
-                                {isDetailsVisible ? 'Hide details' : 'Show details'}
+                                {isDetailsVisible ? t('flows.log.hideDetails') : t('flows.log.showDetails')}
                             </div>
                             {isDetailsVisible && (
                                 <Card className="mt-4">
@@ -152,7 +158,7 @@ function FlowTask({ searchValue = '', task }: FlowTaskProps) {
                     ))}
                 </div>
             ) : (
-                <div className="text-muted-foreground mt-2 ml-6 text-xs">{describeMissingSubtasks(status)}</div>
+                <div className="text-muted-foreground mt-2 ml-6 text-xs">{t(describeMissingSubtasks(status))}</div>
             )}
         </div>
     );

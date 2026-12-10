@@ -2,6 +2,7 @@ import { useMutation } from '@apollo/client/react';
 import { Save } from 'lucide-react';
 import { type ComponentProps, useCallback, useState } from 'react';
 import { type Control, type FieldPath, type SubmitHandler, useWatch } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { z } from 'zod';
@@ -19,6 +20,7 @@ import { Form } from '@/components/ui/form';
 import { AnonymizeTextDocument, KnowledgeAnswerType, KnowledgeDocType, KnowledgeGuideType } from '@/graphql/types';
 import { useAppForm } from '@/hooks/use-app-form';
 import { useBreakpoint } from '@/hooks/use-breakpoint';
+import i18n from '@/lib/i18n';
 import { Log } from '@/lib/log';
 import { useUser } from '@/providers/user-provider';
 
@@ -40,43 +42,52 @@ export const KNOWLEDGE_LIMITS = {
 // erase that signal and break the "clear an existing description" use case.
 const withinLimit = (max: number) => (value: string) => [...value].length <= max;
 
-const optionalTrimmed = (max: number, label: string) =>
+const optionalTrimmed = (max: number, messageKey: string) =>
     z
         .string()
         .trim()
-        .refine(withinLimit(max), { message: `${label} must be ${max} characters or fewer` })
+        .refine(withinLimit(max), { error: () => i18n.t(messageKey, { max }) })
         .optional();
 
 export const formSchema = z
     .object({
         answerType: z.nativeEnum(KnowledgeAnswerType).optional(),
-        codeLang: optionalTrimmed(KNOWLEDGE_LIMITS.codeLang, 'Code language'),
+        codeLang: optionalTrimmed(KNOWLEDGE_LIMITS.codeLang, 'knowledges.form.validation.codeLangTooLong'),
         // The body is a document: it is sent as it was written, the line break it ends with included, and the
         // limit counts all of it, as the endpoint does.
         content: z
             .string()
-            .refine((value) => value.trim() !== '', { message: 'Content is required' })
+            .refine((value) => value.trim() !== '', {
+                error: () => i18n.t('knowledges.form.validation.contentRequired'),
+            })
             .refine(withinLimit(KNOWLEDGE_LIMITS.content), {
-                message: `Content must be ${KNOWLEDGE_LIMITS.content} characters or fewer`,
+                error: () => i18n.t('knowledges.form.validation.contentTooLong', { max: KNOWLEDGE_LIMITS.content }),
             }),
-        description: optionalTrimmed(KNOWLEDGE_LIMITS.description, 'Description'),
+        description: optionalTrimmed(KNOWLEDGE_LIMITS.description, 'knowledges.form.validation.descriptionTooLong'),
         docType: z.nativeEnum(KnowledgeDocType),
         guideType: z.nativeEnum(KnowledgeGuideType).optional(),
         question: z
             .string()
             .trim()
-            .min(1, { message: 'Question is required' })
+            .min(1, { error: () => i18n.t('knowledges.form.validation.questionRequired') })
             .refine(withinLimit(KNOWLEDGE_LIMITS.question), {
-                message: `Question must be ${KNOWLEDGE_LIMITS.question} characters or fewer`,
+                error: () => i18n.t('knowledges.form.validation.questionTooLong', { max: KNOWLEDGE_LIMITS.question }),
             }),
     })
     .superRefine((value, ctx) => {
-        const requiredByDocType: Partial<Record<KnowledgeDocType, { field: FieldPath<FormValues>; message: string }>> =
-            {
-                [KnowledgeDocType.Answer]: { field: 'answerType', message: 'Answer type is required' },
-                [KnowledgeDocType.Code]: { field: 'codeLang', message: 'Code language is required' },
-                [KnowledgeDocType.Guide]: { field: 'guideType', message: 'Guide type is required' },
-            };
+        const requiredByDocType: Partial<
+            Record<KnowledgeDocType, { field: FieldPath<FormValues>; messageKey: string }>
+        > = {
+            [KnowledgeDocType.Answer]: {
+                field: 'answerType',
+                messageKey: 'knowledges.form.validation.answerTypeRequired',
+            },
+            [KnowledgeDocType.Code]: { field: 'codeLang', messageKey: 'knowledges.form.validation.codeLangRequired' },
+            [KnowledgeDocType.Guide]: {
+                field: 'guideType',
+                messageKey: 'knowledges.form.validation.guideTypeRequired',
+            },
+        };
 
         const rule = requiredByDocType[value.docType];
 
@@ -90,7 +101,7 @@ export const formSchema = z
         if (isMissing) {
             ctx.addIssue({
                 code: z.ZodIssueCode.custom,
-                message: rule.message,
+                message: i18n.t(rule.messageKey),
                 path: [rule.field],
             });
         }
@@ -188,6 +199,7 @@ interface KnowledgeFormProps {
 }
 
 export function KnowledgeForm({ initialValues, isNew, knowledge, onSubmit }: KnowledgeFormProps) {
+    const { t } = useTranslation();
     const navigate = useNavigate();
     const { isDesktop } = useBreakpoint();
     const [isSaving, setIsSaving] = useState(false);
@@ -323,7 +335,7 @@ export function KnowledgeForm({ initialValues, isNew, knowledge, onSubmit }: Kno
         <AppHeaderAction
             disabled={!canSubmit}
             icon={<Save aria-hidden="true" />}
-            label={isNew ? 'Create' : 'Save'}
+            label={isNew ? t('common.create') : t('common.save')}
             loading={isSaving}
             type="submit"
         />
@@ -343,26 +355,26 @@ export function KnowledgeForm({ initialValues, isNew, knowledge, onSubmit }: Kno
             const anonymizedContent = data?.anonymizeText;
 
             if (anonymizedContent == null) {
-                toast.error('Anonymizer returned no result');
+                toast.error(t('knowledges.toasts.anonymizerNoResult'));
 
                 return;
             }
 
             if (anonymizedContent === currentContent) {
-                toast.info('No sensitive data detected');
+                toast.info(t('knowledges.toasts.noSensitiveData'));
 
                 return;
             }
 
             form.setValue('content', anonymizedContent, { shouldDirty: true });
-            toast.success('Content anonymized');
+            toast.success(t('knowledges.toasts.anonymized'));
         } catch (error) {
             Log.error('Failed to anonymize content', error);
-            toast.error(error instanceof Error ? error.message : 'Failed to anonymize content');
+            toast.error(error instanceof Error ? error.message : t('knowledges.toasts.anonymizeError'));
         } finally {
             setIsAnonymizing(false);
         }
-    }, [anonymizeMutation, form]);
+    }, [anonymizeMutation, form, t]);
 
     return (
         <>

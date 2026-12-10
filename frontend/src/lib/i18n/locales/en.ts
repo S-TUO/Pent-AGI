@@ -1,8 +1,35 @@
+import { dashboard } from './en/dashboard';
+import { flows } from './en/flows';
+import { knowledges } from './en/knowledges';
+import { layout } from './en/layout';
+import { notifications } from './en/notifications';
+import { resources } from './en/resources';
+import { settings } from './en/settings';
+import { shared } from './en/shared';
+import { templates } from './en/templates';
+import { ui } from './en/ui';
+
 export const en = {
     auth: {
         authFailed: 'Authentication failed',
         continueWithGithub: 'Continue with GitHub',
         continueWithGoogle: 'Continue with Google',
+        currentPassword: 'Current Password',
+        currentPasswordIncorrect: 'Current password is incorrect',
+        currentPasswordRequired: 'Current password is required',
+        emailChange: {
+            emailAlreadyExists: 'Email address is already in use',
+            emailInvalid: 'Invalid email address',
+            emailRequired: 'Email is required',
+            emailTooLong: 'Email must not exceed 50 characters',
+            enterNewEmail: 'Enter your new email address',
+            failed: 'Failed to update email',
+            invalidNewEmail: 'New email does not meet requirements',
+            newEmail: 'New Email',
+            submit: 'Update Email',
+            success: 'Email successfully updated',
+        },
+        enterCurrentPassword: 'Enter your current password',
         enterEmail: 'Enter your email',
         enterPassword: 'Enter your password',
         invalidCredentials: 'Invalid login or password',
@@ -10,20 +37,79 @@ export const en = {
         login: 'Login',
         loginRequired: 'Login is required',
         mustChangePassword: 'You need to change your password before continuing.',
+        nameChange: {
+            displayName: 'Display name',
+            enterName: 'Enter your display name',
+            failed: 'Failed to update name',
+            invalidName: 'New name does not meet requirements',
+            nameRequired: 'Name is required',
+            nameTooLong: 'Name must not exceed 70 characters',
+            submit: 'Update Name',
+            success: 'Name successfully updated',
+        },
+        oauth: {
+            complete: 'Authentication complete, closing window...',
+            inProgress: 'Authentication in progress...',
+            openedDirectly: 'Authentication window opened directly. Redirecting to login page...',
+            parentError: 'Error communicating with parent window. Closing in a few seconds...',
+        },
         or: 'or',
         password: 'Password',
+        passwordChange: {
+            confirmNewPassword: 'Confirm New Password',
+            confirmPlaceholder: 'Confirm your new password',
+            confirmRequired: 'Confirm your password',
+            enterNewPassword: 'Enter your new password',
+            failed: 'Failed to change password',
+            hint: 'Must be 16+ characters, or 8+ with number, lowercase, uppercase, and special character (!@#$&*)',
+            invalidNewPassword: 'New password does not meet requirements',
+            invalidPassword: 'Password validation failed',
+            mismatch: "Passwords don't match",
+            mustDiffer: 'New password must be different from current password',
+            newPassword: 'New Password',
+            policy: 'Password must be either longer than 15 characters, or at least 8 characters with a number, lowercase, uppercase, and special character (!@#$&*)',
+            skip: 'Skip for now',
+            success: 'Password successfully changed',
+            tooLong: 'Password must not exceed 72 characters',
+            tooShort: 'Password must be at least 8 characters',
+        },
         passwordRequired: 'Password is required',
         signIn: 'Sign in',
         updatePassword: 'Update Password',
+        userNotFound: 'User not found',
     },
     common: {
+        actions: 'Actions',
+        back: 'Back',
+        cancel: 'Cancel',
+        close: 'Close',
+        confirm: 'Confirm',
+        copy: 'Copy',
+        create: 'Create',
+        delete: 'Delete',
+        download: 'Download',
+        edit: 'Edit',
         language: 'Language',
         logOut: 'Log out',
+        name: 'Name',
+        no: 'No',
         profile: 'Profile',
+        refresh: 'Refresh',
+        rename: 'Rename',
+        retry: 'Retry',
+        save: 'Save',
+        search: 'Search',
         settings: 'Settings',
+        status: 'Status',
         theme: 'Theme',
         uploadFile: 'Upload file',
+        yes: 'Yes',
     },
+    dashboard,
+    flows,
+    knowledges,
+    layout,
+    notifications,
     report: {
         copied: 'Report copied to clipboard',
         copyFailed: 'Failed to copy report to clipboard',
@@ -39,6 +125,11 @@ export const en = {
         title: 'Report',
         wordFailed: 'Failed to generate the Word report',
     },
+    resources,
+    settings,
+    shared,
+    templates,
+    ui,
 };
 
 export type Translation = typeof en;

@@ -1,4 +1,7 @@
-import { useState } from 'react';
+import type { TFunction } from 'i18next';
+
+import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import * as z from 'zod';
 
@@ -10,27 +13,30 @@ import { useAppForm } from '@/hooks/use-app-form';
 import { api, resolveApiErrorMessage } from '@/lib/axios';
 import { useUser } from '@/providers/user-provider';
 
-const nameChangeFormSchema = z.object({
-    name: z
-        .string()
-        .trim()
-        .min(1, { message: 'Name is required' })
-        .max(70, { message: 'Name must not exceed 70 characters' }),
-});
+const createNameChangeFormSchema = (t: TFunction) =>
+    z.object({
+        name: z
+            .string()
+            .trim()
+            .min(1, { message: t('auth.nameChange.nameRequired') })
+            .max(70, { message: t('auth.nameChange.nameTooLong') }),
+    });
 
-const ERROR_BY_CODE: Record<string, string> = {
-    'Users.ChangeNameCurrentUser.InvalidName': 'New name does not meet requirements',
-    'Users.NotFound': 'User not found',
-};
+const createErrorByCode = (t: TFunction): Record<string, string> => ({
+    'Users.ChangeNameCurrentUser.InvalidName': t('auth.nameChange.invalidName'),
+    'Users.NotFound': t('auth.userNotFound'),
+});
 
 interface NameChangeFormProps {
     onCancel?: () => void;
     onSuccess?: () => void;
 }
 
-type NameChangeFormValues = z.infer<typeof nameChangeFormSchema>;
+type NameChangeFormValues = z.infer<ReturnType<typeof createNameChangeFormSchema>>;
 
 export function NameChangeForm({ onCancel, onSuccess }: NameChangeFormProps) {
+    const { t } = useTranslation();
+    const nameChangeFormSchema = useMemo(() => createNameChangeFormSchema(t), [t]);
     const [error, setError] = useState<null | string>(null);
     const { authInfo, patchUser, refreshAuthInfo } = useUser();
 
@@ -47,14 +53,14 @@ export function NameChangeForm({ onCancel, onSuccess }: NameChangeFormProps) {
         try {
             await api.put('/user/name', { name: values.name });
 
-            toast.success('Name successfully updated');
+            toast.success(t('auth.nameChange.success'));
 
             patchUser({ name: values.name });
             await refreshAuthInfo();
 
             onSuccess?.();
         } catch (err: unknown) {
-            setError(resolveApiErrorMessage(err, ERROR_BY_CODE, 'Failed to update name'));
+            setError(resolveApiErrorMessage(err, createErrorByCode(t), t('auth.nameChange.failed')));
         }
     };
 
@@ -70,11 +76,11 @@ export function NameChangeForm({ onCancel, onSuccess }: NameChangeFormProps) {
                     name="name"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Display name</FormLabel>
+                            <FormLabel>{t('auth.nameChange.displayName')}</FormLabel>
                             <FormControl>
                                 <Input
                                     {...field}
-                                    placeholder="Enter your display name"
+                                    placeholder={t('auth.nameChange.enterName')}
                                 />
                             </FormControl>
                             <FormMessage />
@@ -92,11 +98,11 @@ export function NameChangeForm({ onCancel, onSuccess }: NameChangeFormProps) {
                             type="button"
                             variant="outline"
                         >
-                            Cancel
+                            {t('common.cancel')}
                         </Button>
                     )}
                     <FormSubmitButton size="sm">
-                        <span>Update Name</span>
+                        <span>{t('auth.nameChange.submit')}</span>
                     </FormSubmitButton>
                 </div>
             </form>

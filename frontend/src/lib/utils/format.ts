@@ -1,10 +1,14 @@
-import { format, isThisYear, isToday } from 'date-fns';
-import { enUS } from 'date-fns/locale';
+import { format, isThisYear, isToday, type Locale } from 'date-fns';
+import { enUS, fr } from 'date-fns/locale';
+
+import i18n from '@/lib/i18n';
 
 const PROVIDER_LABELS: Record<string, string> = {
     github: 'GitHub',
     google: 'Google',
 };
+
+export const getDateLocale = (): Locale => (i18n.language?.startsWith('fr') ? fr : enUS);
 
 export const formatAccountProvider = (provider?: string): null | string =>
     provider ? (PROVIDER_LABELS[provider] ?? provider) : null;
@@ -21,14 +25,14 @@ export const formatDate = (date: Date) => {
     }
 
     if (isThisYear(date)) {
-        return format(date, 'HH:mm, d MMM', { locale: enUS });
+        return format(date, 'HH:mm, d MMM', { locale: getDateLocale() });
     }
 
-    return format(date, 'HH:mm, d MMM yyyy', { locale: enUS });
+    return format(date, 'HH:mm, d MMM yyyy', { locale: getDateLocale() });
 };
 
 export const formatTableDate = (date: Date) =>
-    isThisYear(date) ? formatDate(date) : format(date, 'd MMM yyyy', { locale: enUS });
+    isThisYear(date) ? formatDate(date) : format(date, 'd MMM yyyy', { locale: getDateLocale() });
 
 export const formatNumber = (value: number): string => new Intl.NumberFormat('en-US').format(value);
 
@@ -69,19 +73,19 @@ export const formatDuration = (seconds: number): string => {
         const hours = Math.floor(seconds / 3600);
         const minutes = Math.floor((seconds % 3600) / 60);
 
-        return `${hours}h ${minutes}m`;
+        return i18n.t('shared.duration.hoursMinutes', { hours, minutes });
     }
 
     if (seconds >= 60) {
         const minutes = Math.floor(seconds / 60);
         const remainingSeconds = Math.floor(seconds % 60);
 
-        return `${minutes}m ${remainingSeconds}s`;
+        return i18n.t('shared.duration.minutesSeconds', { minutes, seconds: remainingSeconds });
     }
 
     if (seconds >= 1) {
-        return `${seconds.toFixed(1)}s`;
+        return i18n.t('shared.duration.seconds', { seconds: seconds.toFixed(1) });
     }
 
-    return `${(seconds * 1000).toFixed(0)}ms`;
+    return i18n.t('shared.duration.milliseconds', { milliseconds: (seconds * 1000).toFixed(0) });
 };

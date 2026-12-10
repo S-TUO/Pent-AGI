@@ -3,6 +3,7 @@ import { toast } from 'sonner';
 import { z } from 'zod';
 
 import { api, getApiErrorMessage } from '@/lib/axios';
+import i18n from '@/lib/i18n';
 
 import { RESOURCES_MKDIR_API_PATH } from './resources-constants';
 
@@ -10,9 +11,11 @@ export const resourcesMkdirFormSchema = z.object({
     path: z
         .string()
         .trim()
-        .min(1, { message: 'Path cannot be empty' })
-        .refine((value) => !value.startsWith('/'), { message: 'Path must be relative (no leading "/")' })
-        .refine((value) => !value.split('/').includes('..'), { message: 'Path must not contain ".."' }),
+        .min(1, { error: () => i18n.t('resources.validation.pathRequired') })
+        .refine((value) => !value.startsWith('/'), { error: () => i18n.t('resources.validation.pathRelative') })
+        .refine((value) => !value.split('/').includes('..'), {
+            error: () => i18n.t('resources.validation.pathNoParent'),
+        }),
 });
 
 export type ResourcesMkdirFormValues = z.infer<typeof resourcesMkdirFormSchema>;
@@ -36,13 +39,15 @@ export function useResourcesMkdir(): UseResourcesMkdirResult {
         try {
             await api.post<void, MkdirRequestBody>(RESOURCES_MKDIR_API_PATH, { path: path.trim() });
 
-            toast.success('Directory created', { description: `Created at /${path.trim()}` });
+            toast.success(i18n.t('resources.toasts.directoryCreated'), {
+                description: i18n.t('resources.toasts.directoryCreatedAt', { path: path.trim() }),
+            });
 
             return true;
         } catch (error) {
-            const description = getApiErrorMessage(error, 'Failed to create directory');
+            const description = getApiErrorMessage(error, i18n.t('resources.toasts.mkdirError'));
 
-            toast.error('Create directory failed', { description });
+            toast.error(i18n.t('resources.toasts.mkdirFailed'), { description });
 
             return false;
         } finally {

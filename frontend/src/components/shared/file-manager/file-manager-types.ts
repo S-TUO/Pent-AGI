@@ -130,7 +130,7 @@ export interface FileManagerInternalNode extends FileNode {
 
 /**
  * All user-facing strings. Pass to `FileManager` via the `labels` prop to localize.
- * Every field is optional; defaults are English.
+ * Every field is optional; defaults follow the UI language.
  */
 export interface FileManagerLabels {
     /** Cancel button in the bulk-actions bar. */
@@ -147,7 +147,7 @@ export interface FileManagerLabels {
     /**
      * Custom formatter for the "Modified" column. Receives the raw `modifiedAt`
      * and must return a display string (or empty string for no value). When omitted,
-     * the default English relative formatter is used.
+     * the default relative formatter is used.
      */
     formatModified?: (modifiedAt: Date | string | undefined) => string;
     /**
@@ -168,7 +168,7 @@ export interface FileManagerLabels {
      * aria-label for a sortable column header button. Receives the column id and the
      * current sort direction (`null` when the column is not currently sorted), and
      * should describe the action the next click will perform. Defaults to a plain
-     * English description like `"Sort by name (ascending)"`.
+     * description like `"Sort by name (ascending)"`.
      */
     sortHeaderAriaLabel?: (column: FileManagerSortColumn, direction: FileManagerSortDirection | null) => string;
 }

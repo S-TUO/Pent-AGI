@@ -1,6 +1,7 @@
 import { ApolloProvider } from '@apollo/client/react';
 import { MotionConfig } from 'motion/react';
 import { lazy, Suspense } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
     createBrowserRouter,
     createRoutesFromElements,
@@ -110,6 +111,8 @@ function PublicLoginLayout() {
 // they can use router hooks (`useNavigate`, `useLocation`) and enable `useBlocker` and
 // other data-router-only features inside our pages.
 function RootLayout() {
+    const { i18n } = useTranslation();
+
     return (
         <UserProvider>
             <FavoritesProvider>
@@ -121,7 +124,10 @@ function RootLayout() {
                             flashing a generic fallback during data fetch. */}
                         <DocumentTitle />
                         <Suspense fallback={<PageLoader />}>
-                            <Outlet />
+                            {/* The router creates route elements once, so a language switch alone re-renders
+                                only components that subscribe to i18n; remounting the pages also refreshes text
+                                that helpers translate when called (dates, durations, file actions). */}
+                            <Outlet key={i18n.language} />
                         </Suspense>
                     </ResourcesProvider>
                 </TemplatesProvider>

@@ -1,4 +1,7 @@
+import type { TFunction } from 'i18next';
+
 import { Replace } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import ConfirmationDialog from '@/components/shared/confirmation-dialog';
 
@@ -32,21 +35,25 @@ interface OverwriteDialogProps {
     title?: string;
 }
 
-const buildDefaultDescription = (conflicts: OverwriteConflict[]): string | undefined => {
+const buildDefaultDescription = (t: TFunction, conflicts: OverwriteConflict[]): string | undefined => {
     const single = conflicts.length === 1 ? conflicts[0] : undefined;
 
     if (single) {
-        return `An item named "${single.destinationName}" already exists at /${single.destination}. Do you want to replace it?`;
+        return t('shared.overwrite.descriptionSingle', {
+            destination: single.destination,
+            name: single.destinationName,
+        });
     }
 
     if (conflicts.length > 1) {
-        return `${conflicts.length} items already exist at the destination. Do you want to replace all of them?`;
+        return t('shared.overwrite.descriptionMany', { total: conflicts.length });
     }
 
     return undefined;
 };
 
-const buildDefaultConfirmText = (count: number): string => (count > 1 ? 'Replace all' : 'Replace');
+const buildDefaultConfirmText = (t: TFunction, count: number): string =>
+    count > 1 ? t('shared.overwrite.replaceAll') : t('shared.overwrite.replace');
 
 /**
  * Shared "Replace or cancel" confirmation for destructive overwrite flows
@@ -63,15 +70,17 @@ export function OverwriteDialog({
     description,
     onCancel,
     onReplaceAll,
-    title = 'Replace existing item?',
+    title,
 }: OverwriteDialogProps) {
+    const { t } = useTranslation();
+
     return (
         <ConfirmationDialog
-            cancelText="Cancel"
+            cancelText={t('common.cancel')}
             confirmIcon={<Replace />}
-            confirmText={confirmText ?? buildDefaultConfirmText(conflicts.length)}
+            confirmText={confirmText ?? buildDefaultConfirmText(t, conflicts.length)}
             confirmVariant="destructive"
-            description={description ?? buildDefaultDescription(conflicts)}
+            description={description ?? buildDefaultDescription(t, conflicts)}
             handleConfirm={async () => {
                 await onReplaceAll();
             }}
@@ -81,7 +90,7 @@ export function OverwriteDialog({
                 }
             }}
             isOpen={conflicts.length > 0}
-            title={title}
+            title={title ?? t('shared.overwrite.title')}
         />
     );
 }

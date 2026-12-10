@@ -2,6 +2,7 @@ import { Terminal as XTerminal } from '@xterm/xterm';
 import { toast } from 'sonner';
 
 import { ResultFormat } from '@/graphql/types';
+import i18n from '@/lib/i18n';
 
 import { Log } from './log';
 
@@ -164,9 +165,9 @@ export const copyMessageToClipboard = async (messageData: CopyableMessage): Prom
     try {
         const content = await formatMessageForClipboard(messageData);
         await navigator.clipboard.writeText(content);
-        toast.success('Copied to clipboard');
+        toast.success(i18n.t('shared.clipboard.copied'));
     } catch {
-        toast.error('Failed to copy to clipboard');
+        toast.error(i18n.t('shared.clipboard.copyFailed'));
     }
 };
 

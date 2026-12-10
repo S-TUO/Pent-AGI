@@ -4,6 +4,7 @@ import GithubSlugger from 'github-slugger';
 import type { FlowFragmentFragment, TaskFragmentFragment } from '@/graphql/types';
 
 import { StatusType } from '@/graphql/types';
+import i18n from '@/lib/i18n';
 import { Log } from '@/lib/log';
 
 const getStatusEmoji = (status: StatusType): string => {
@@ -93,10 +94,10 @@ export const generateReport = (tasks: TaskFragmentFragment[], flow?: FlowFragmen
         if (flow) {
             const flowEmoji = getStatusEmoji(flow.status);
 
-            return `# ${flowEmoji} ${flow.id}. ${flow.title}\n\nNo tasks available for this flow.`;
+            return `# ${flowEmoji} ${flow.id}. ${flow.title}\n\n${i18n.t('shared.flowReport.noTasks')}`;
         }
 
-        return 'No tasks available for this flow.';
+        return i18n.t('shared.flowReport.noTasks');
     }
 
     const sortedTasks = [...tasks].sort((a, b) => +a.id - +b.id);

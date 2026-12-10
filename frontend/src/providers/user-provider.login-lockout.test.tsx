@@ -17,7 +17,9 @@ const { error } = vi.hoisted(() => ({ error: vi.fn() }));
 
 vi.mock('sonner', () => ({ toast: { error, info: vi.fn(), success: vi.fn(), warning: vi.fn() } }));
 
-import { LOGIN_LOCKED_MESSAGE, UserProvider, useUser } from './user-provider';
+import { UserProvider, useUser } from './user-provider';
+
+const LOGIN_LOCKED_MESSAGE = 'Too many login attempts. Wait a few minutes and try again.';
 
 function Probe() {
     const { login } = useUser();
