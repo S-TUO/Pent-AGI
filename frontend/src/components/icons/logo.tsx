@@ -9,9 +9,9 @@ interface LogoProps extends React.HTMLAttributes<HTMLImageElement> {
 function Logo({ className, ...props }: LogoProps) {
     return (
         <img
-            src="/aptitude-mark.png"
             alt="Aptitude"
             className={cn(className)}
+            src="/aptitude-mark.png"
             {...props}
         />
     );
